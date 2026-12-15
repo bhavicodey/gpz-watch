@@ -85,6 +85,7 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
     <input type="range" id="ex" min="1" max="120" value="40">
     <div class="row">
       <button class="btn on" id="anim" aria-pressed="true">▶ N–S drift</button>
+      <button class="btn" id="orb">🛰 Watch Arabsat 6A orbit</button>
       <button class="btn" id="tour">Tour undisposed</button>
       <button class="btn" id="home">Reset view</button>
     </div>
@@ -208,7 +209,7 @@ const PURPLE=Cesium.Color.fromCssColorString('#b388ff');
 const model=viewer.entities.add({show:false,position:new Cesium.CallbackProperty(t=>sel?where(sel,tsec(t)):Cesium.Cartesian3.ZERO,false),
   orientation:new Cesium.CallbackProperty(t=>{if(!sel)return Cesium.Quaternion.IDENTITY;
     const p=where(sel,tsec(t));return Cesium.Transforms.headingPitchRollQuaternion(p,new Cesium.HeadingPitchRoll(Cesium.Math.toRadians(90),0,0));},false),
-  model:{uri:'arabsat6a.glb',minimumPixelSize:170,maximumScale:3e5,silhouetteColor:Cesium.Color.fromCssColorString('#5ad1ff'),silhouetteSize:1.5}});
+  model:{uri:'arabsat6a.glb',minimumPixelSize:150,silhouetteColor:Cesium.Color.fromCssColorString('#5ad1ff'),silhouetteSize:1.5}});
 const orbit=viewer.entities.add({show:false,polyline:{positions:[],width:2,arcType:Cesium.ArcType.NONE,
   material:new Cesium.PolylineDashMaterialProperty({color:PURPLE,dashLength:14})}});
 const radial=viewer.entities.add({show:false,
@@ -291,7 +292,8 @@ function emptyInfo(){
 viewer.selectedEntityChanged.addEventListener(e=>{
   const s=e&&e._sat;sel=s||null;
   [model,orbit,radial].forEach(x=>x.show=!!s);
-  viewer.clock.multiplier=s?1:3600;
+  if(!s&&orbitOn)orbitStop();
+  viewer.clock.multiplier=orbitOn?2400:(s?1:3600);
   if(!s){emptyInfo();return;}
   const c=CAT[s.cat]||CAT.unk;
   orbit.polyline.positions=orbitPts(s);
@@ -327,6 +329,7 @@ viewer.selectedEntityChanged.addEventListener(e=>{
    ${s.notes?`<p class="note">Team note: ${esc(s.notes)}</p>`:''}
    <div class="row"><button class="btn" id="fly">Fly to satellite</button><button class="btn" id="back">Back to ring</button></div>`;
   $('right').scrollTop=0;
+  if(!orbitOn)fly(s);
   $('fly').onclick=()=>fly(s);$('back').onclick=()=>{viewer.selectedEntity=undefined;HOME();};
 });
 
@@ -407,6 +410,34 @@ d.addEventListener('drop',e=>load([...e.dataTransfer.files]));
 $('tleGo').addEventListener('click',()=>{const s=parseTLE($('tle').value);
   if(!s.length){status('No valid TLE line pairs found.');return;}setSats(s,`Showing ${s.length} satellites from pasted TLEs.`);status('');});
 
+// ---- Orbit demo: space-fixed (inertial) camera so Earth spins and the satellite circles with it ----
+let orbitOn=false,orbitSpin=null;
+function inertial(sc,time){
+  if(!orbitOn)return;
+  const m=Cesium.Transforms.computeIcrfToFixedMatrix(time);if(!m)return;
+  const off=Cesium.Cartesian3.clone(viewer.camera.position);
+  viewer.camera.lookAtTransform(Cesium.Matrix4.fromRotationTranslation(m),off);
+}
+scene.postUpdate.addEventListener(inertial);
+function orbitStop(){
+  orbitOn=false;viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
+  $('orb').classList.remove('on');$('orb').textContent='🛰 Watch Arabsat 6A orbit';status('');
+}
+$('orb').addEventListener('click',()=>{
+  if(orbitOn){orbitStop();viewer.selectedEntity=undefined;HOME();return;}
+  const s=sats.find(x=>/ARABSAT 6A/i.test(x.name));
+  if(!s){status('Arabsat 6A is not in the loaded data.');return;}
+  if(tourT)$('tour').click();
+  orbitOn=true;viewer.selectedEntity=s.ent;
+  viewer.clock.multiplier=2400;viewer.clock.shouldAnimate=true;animOn=true;
+  $('anim').classList.add('on');$('anim').textContent='▶ N–S drift';
+  viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
+  viewer.camera.setView({destination:Cesium.Cartesian3.fromDegrees(s.lon-40,32,128000e3),
+    orientation:{heading:Cesium.Math.toRadians(20),pitch:Cesium.Math.toRadians(-80),roll:0}});
+  $('orb').classList.add('on');$('orb').textContent='■ Stop orbit view';
+  status('Space-fixed view, 40 minutes per second. Arabsat 6A goes around once a day, keeping pace with Earth’s spin, so it always stays above 30.5°E.');
+});
+$('home').addEventListener('click',()=>{if(orbitOn)orbitStop();});
 $('live').addEventListener('click',async()=>{
   status('Fetching CelesTrak GEO catalog…');
   try{const r=await fetch('https://celestrak.org/NORAD/elements/gp.php?GROUP=geo&FORMAT=tle');
