@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPZ Watch</title>
+<meta name="claude:search" content="GPZ Watch is a 3D Cesium globe showing satellites in the geostationary ring, colored by whether they were disposed to a graveyard orbit. Users load classifier CSVs or pasted TLEs, filter by disposal category, search by name or NORAD ID, and click a satellite to see its tilted orbit, altitude line, maneuver evidence and a rotating 3D satellite model. It resembles a space-debris tracker or orbital situational-awareness console.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/cesium@1.120.0/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+<style>
+/* VOICE: clinical mission-control calm; evidence first, verdict second.
+   IDEA: a ground-station tracking console looking out at the GEO ring.
+   PICTURE: the globe, full bleed, with GEO / graveyard / GPZ rings; the chosen satellite as a 3D model.
+   COLOUR and TYPE: deep space #070b10, ink #e7edf3, category colours only on data; IBM Plex Sans + Mono for numbers.
+   LAYOUT: globe fills the screen; console panel left, evidence card right; stacked under 820px. */
+:root{color-scheme:dark;--bg:#070b10;--panel:rgba(9,14,21,.9);--line:#223040;--ink:#e7edf3;--mute:#94a4b5;--acc:#5ad1ff;--grave:#2ec4b6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,h2{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;font-weight:600;margin:0;line-height:1.1}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+button,input,textarea,select{font:inherit;color:inherit}
+</style>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+</head>
+<body>
+<style>
+#app{position:fixed;inset:0;display:grid;grid-template-columns:320px minmax(0,1fr) 340px;grid-template-rows:minmax(0,100%)}
+#globe{grid-column:1/-1;grid-row:1;height:100%;min-height:0;overflow:hidden}
+.side{grid-row:1;z-index:1;margin:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;overflow:auto;max-height:calc(100vh - 24px);align-self:start;backdrop-filter:blur(8px);box-shadow:0 10px 40px rgba(0,0,0,.45)}
+#left{grid-column:1}#right{grid-column:3}
+h1{font-size:30px;letter-spacing:-.01em}h2{font-size:16px;margin:20px 0 8px;color:#c9d6e3}
+.sub{color:var(--mute);font-size:13px;margin:6px 0 0}
+.hero{margin-top:16px;padding:14px;border-radius:10px;background:linear-gradient(135deg,rgba(239,71,111,.16),rgba(255,183,3,.08));border:1px solid rgba(239,71,111,.35)}
+.hero .big{font-size:44px;line-height:1;font-weight:500}
+.hero p{margin:6px 0 0;font-size:13px;color:#d9c3c8}
+.bar{display:flex;height:8px;border-radius:99px;overflow:hidden;margin-top:10px;background:#1a2532}
+.bar i{display:block;height:100%}
+.leg{display:grid;gap:2px}
+.leg button{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:4px 8px;background:none;border:1px solid transparent;border-radius:6px;cursor:pointer;text-align:left;font-size:14px}
+.leg button:hover,.leg button:focus-visible{border-color:var(--line);outline:none}
+.leg button.off{opacity:.33}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 8px currentColor}
+.leg .n{margin-left:auto;color:var(--mute)}
+input[type=search],textarea{width:100%;padding:10px;border-radius:6px;border:1px solid var(--line);background:#0c1520;font-size:16px}
+textarea{height:80px;font-size:12px;font-family:"IBM Plex Mono",monospace}
+input:focus-visible,textarea:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:6px;border:1px solid var(--line);background:#132232;cursor:pointer}
+.btn:hover{background:#1a2e43}.btn.on{background:#0f3a4d;border-color:var(--acc)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+label.lr{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.drop{border:1px dashed #3a4c60;border-radius:8px;padding:12px;font-size:13px;color:var(--mute);text-align:center;margin-top:8px}
+.drop.hot{border-color:var(--acc);color:var(--ink)}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+#sugg{display:grid;gap:2px;margin-top:4px}
+#sugg button{background:none;border:0;text-align:left;padding:6px 8px;border-radius:6px;cursor:pointer;font-size:14px;min-height:36px}
+#sugg button:hover{background:#132232}
+</style>
+<div id="app">
+  <div id="globe"></div>
+
+  <aside class="side" id="left">
+    <h1>GPZ Watch</h1>
+    <p class="sub">Which satellites in the Geostationary Protected Zone were never moved to a graveyard orbit — judged from tracking data, not operator reports.</p>
+
+    <div class="hero">
+      <div class="big mono" id="pct">—</div>
+      <p id="pctTxt"></p>
+      <div class="bar" id="bar"></div>
+    </div>
+
+    <h2>Disposal category</h2>
+    <div class="leg" id="legend"></div>
+
+    <h2>Find a satellite</h2>
+    <input type="search" id="q" placeholder="Name or NORAD ID" autocomplete="off" aria-label="Search satellites">
+    <div id="sugg"></div>
+
+    <h2>View</h2>
+    <label class="lr" for="ex"><span>Radial exaggeration</span><span class="mono" id="exv">×40</span></label>
+    <input type="range" id="ex" min="1" max="120" value="40">
+    <div class="row">
+      <button class="btn on" id="anim" aria-pressed="true">▶ N–S drift</button>
+      <button class="btn" id="orb">🛰 Watch Arabsat 6A orbit</button>
+      <button class="btn" id="tour">Tour undisposed</button>
+      <button class="btn" id="home">Reset view</button>
+    </div>
+    <p class="note">The graveyard orbit is only 235 km above a 35,786 km ring, so heights above and below GEO are stretched to be visible. With drift on, satellites that lost North-South control move north and south of the equator each day, as tracked.</p>
+
+    <details>
+      <summary>Load your data</summary>
+      <div class="drop" id="drop">Drop <b>geo-satellites-csv.csv</b> and <b>undisposed_only.csv</b> here, or a CelesTrak TLE .txt
+        <br><input type="file" id="file" multiple accept=".csv,.txt,.tle" style="margin-top:8px;max-width:100%"></div>
+      <p class="note">Or paste TLE text (e.g. CelesTrak's GEO group):</p>
+      <textarea id="tle" placeholder="ARABSAT 6A&#10;1 44186U ...&#10;2 44186 ..."></textarea>
+      <div class="row"><button class="btn" id="tleGo">Plot pasted TLEs</button><button class="btn" id="live">Fetch live GEO from CelesTrak</button></div>
+    </details>
+    <p class="note" id="src"></p>
+  </aside>
+
+  <aside class="side" id="right">
+    <div id="info"></div>
+  </aside>
+</div>
+
+<style>
+.card-model{position:relative;height:220px;margin:12px -6px 4px;border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#16283a 0%,#070b10 75%)}
+.card-model model-viewer{width:100%;height:100%;--poster-color:transparent}
+.card-model .cap{position:absolute;left:10px;bottom:8px;font-size:12px;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;margin-top:8px;color:#071018;font-weight:600}
+.sk{display:grid;gap:8px;margin:14px 0 4px}
+.sk div{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;font-size:14px;align-items:baseline}
+.sk b{color:var(--mute);font-weight:400;font-size:13px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0;font-size:13px}
+dt{color:var(--mute)}dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.ev{font-size:13px;border-left:3px solid;padding:6px 10px;margin:12px 0;background:rgba(255,255,255,.03);border-radius:0 6px 6px 0}
+#status{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px}
+.cesium-viewer-bottom{display:none}
+.cesium-selection-wrapper svg{filter:drop-shadow(0 0 4px #5ad1ff)}
+@media(max-width:820px){
+  html,body{overflow:auto}
+  #app{position:static;display:block}
+  #globe{height:64vh}
+  .side{margin:10px;max-height:none}
+  #right{order:-1}
+}
+</style>
+<div id="status">Loading globe…</div>
+
+<script>window.CESIUM_BASE_URL='https://cdn.jsdelivr.net/npm/cesium@1.120.0/Build/Cesium/';</script>
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.120.0/Build/Cesium/Cesium.js"></script>
+<script>
+{
+const GEO_R=42164, RE=6378.137, GEO_ALT=GEO_R-RE, SID=86164.09;
+const CATS=[
+ {k:'active',  l:'Active (not at end of life)',  c:'#5ad1ff', d:'Still maneuvering in its slot. Not judged for disposal yet.'},
+ {k:'disposed',l:'Compliant: moved to graveyard', c:'#2ec4b6', d:'Final orbit is 235 km or more above GEO, so it cleared the protected zone at end of life.'},
+ {k:'ns',      l:'Non-Compliant: N-S control lost', c:'#ffb703', d:'End of life with no graveyard raise. Inclination grew unchecked (~0.75°/yr), so it was abandoned inside the GPZ.'},
+ {k:'nsew',    l:'Non-Compliant: N-S + E-W lost', c:'#ef476f', d:'End of life with no graveyard raise, drifting in both inclination and longitude. Fully uncontrolled in the GPZ.'},
+ {k:'amb',     l:'Ambiguous',                    c:'#c77dff', d:'Partial raise or drifting clear. The rule-based classifier can’t call it either way.'},
+ {k:'unk',     l:'Unclassified (loaded data)',   c:'#8a97a6', d:'Not enough information to classify.'}];
+const CAT=Object.fromEntries(CATS.map(c=>[c.k,c]));
+const UNDIS=['ns','nsew'];
+const off=new Set();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const status=m=>{$('status').textContent=m;$('status').style.display=m?'':'none';};
+
+let sats=[];
+Cesium.Ion.defaultAccessToken='';
+const viewer=new Cesium.Viewer('globe',{
+  baseLayer:Cesium.ImageryLayer.fromProviderAsync(Cesium.TileMapServiceImageryProvider.fromUrl(Cesium.buildModuleUrl('Assets/Textures/NaturalEarthII'))),
+  geocoder:false,baseLayerPicker:false,timeline:false,animation:false,homeButton:false,sceneModePicker:false,
+  navigationHelpButton:false,fullscreenButton:false,infoBox:false,selectionIndicator:true});
+const scene=viewer.scene;
+scene.globe.enableLighting=false;
+scene.globe.atmosphereLightIntensity=14;
+scene.highDynamicRange=false;
+scene.postProcessStages.fxaa.enabled=true;
+viewer.clock.shouldAnimate=true;viewer.clock.multiplier=3600;
+const HOME=()=>{viewer.camera.flyToBoundingSphere(new Cesium.BoundingSphere(Cesium.Cartesian3.ZERO,GEO_R*1e3),
+  {offset:new Cesium.HeadingPitchRange(0.35,-0.62,3.4*GEO_R*1e3),duration:2.2});};
+viewer.camera.setView({destination:Cesium.Cartesian3.fromDegrees(25,30,420000e3)});
+setTimeout(HOME,300);
+
+const ex=()=>+$('ex').value;
+const DEG=Math.PI/180;
+let animOn=true;
+function lat(s,t){ // N-S oscillation from inclination, one cycle per sidereal day
+  if(s.lat!=null&&!animOn)return s.lat;
+  const ai=s.anim??s.inc;
+  if(!animOn||!ai)return s.lat||0;
+  return Math.asin(Math.sin(ai*DEG)*Math.sin(2*Math.PI*t/SID+s.ph))/DEG;
+}
+function where(s,t){
+  return Cesium.Cartesian3.fromDegrees(s.lon,lat(s,t),(GEO_ALT+(s.dev||0)*ex())*1e3);
+}
+const tsec=time=>Cesium.JulianDate.secondsDifference(time,Cesium.JulianDate.fromIso8601('2026-01-01T00:00:00Z'));
+
+// ---- rings ----
+const ringE=[];
+function ring(altKm,color,width,dash){
+  const pts=[];for(let d=0;d<=360;d+=1.5)pts.push(Cesium.Cartesian3.fromDegrees(d,0,altKm*1e3));
+  return viewer.entities.add({polyline:{positions:pts,width,arcType:Cesium.ArcType.NONE,
+    material:dash?new Cesium.PolylineDashMaterialProperty({color,dashLength:20}):new Cesium.PolylineGlowMaterialProperty({color,glowPower:.25})}});
+}
+function lbl(text,lon,altKm,color){
+  return viewer.entities.add({position:Cesium.Cartesian3.fromDegrees(lon,0,altKm*1e3),
+    label:{text,font:'600 13px IBM Plex Sans',fillColor:color,showBackground:true,backgroundColor:Cesium.Color.fromCssColorString('#070b10').withAlpha(.75),
+      pixelOffset:new Cesium.Cartesian2(0,-14),distanceDisplayCondition:new Cesium.DistanceDisplayCondition(0,6e8)}});
+}
+function drawRings(){
+  ringE.forEach(e=>viewer.entities.remove(e));ringE.length=0;
+  const g=Cesium.Color.fromCssColorString('#2ec4b6');
+  ringE.push(ring(GEO_ALT,Cesium.Color.WHITE.withAlpha(.85),1.5,true));
+  ringE.push(ring(GEO_ALT+235*ex(),g,5));
+  ringE.push(ring(GEO_ALT+200*ex(),Cesium.Color.WHITE.withAlpha(.16),1));
+  ringE.push(ring(GEO_ALT-200*ex(),Cesium.Color.WHITE.withAlpha(.16),1));
+  ringE.push(lbl('GEO  42,164 km',-150,GEO_ALT,Cesium.Color.WHITE));
+  ringE.push(lbl('Graveyard  +235 km',-158,GEO_ALT+235*ex(),g));
+}
+
+// ---- selection overlays (sketch: tilted orbit + altitude line + model) ----
+const PURPLE=Cesium.Color.fromCssColorString('#b388ff');
+const model=viewer.entities.add({show:false,position:new Cesium.CallbackProperty(t=>sel?where(sel,tsec(t)):Cesium.Cartesian3.ZERO,false),
+  orientation:new Cesium.CallbackProperty(t=>{if(!sel)return Cesium.Quaternion.IDENTITY;
+    const p=where(sel,tsec(t));return Cesium.Transforms.headingPitchRollQuaternion(p,new Cesium.HeadingPitchRoll(Cesium.Math.toRadians(90),0,0));},false),
+  model:{uri:'arabsat6a.glb',minimumPixelSize:150,silhouetteColor:Cesium.Color.fromCssColorString('#5ad1ff'),silhouetteSize:1.5}});
+const orbit=viewer.entities.add({show:false,polyline:{positions:[],width:2,arcType:Cesium.ArcType.NONE,
+  material:new Cesium.PolylineDashMaterialProperty({color:PURPLE,dashLength:14})}});
+const radial=viewer.entities.add({show:false,
+  polyline:{positions:new Cesium.CallbackProperty(t=>{if(!sel)return[];const L=lat(sel,tsec(t));
+     return[Cesium.Cartesian3.fromDegrees(sel.lon,L,0),where(sel,tsec(t))];},false),width:3,arcType:Cesium.ArcType.NONE,
+     material:new Cesium.PolylineArrowMaterialProperty(Cesium.Color.fromCssColorString('#ffb347'))},
+  position:new Cesium.CallbackProperty(t=>sel?Cesium.Cartesian3.fromDegrees(sel.lon,lat(sel,tsec(t)),(GEO_ALT+(sel.dev||0)*ex())*5e2):Cesium.Cartesian3.ZERO,false),
+  label:{text:'',font:'600 15px IBM Plex Sans',fillColor:Cesium.Color.fromCssColorString('#ffb347'),showBackground:true,
+    backgroundColor:Cesium.Color.fromCssColorString('#070b10').withAlpha(.8),pixelOffset:new Cesium.Cartesian2(14,0),horizontalOrigin:Cesium.HorizontalOrigin.LEFT}});
+let sel=null;
+function orbitPts(s){
+  const i=Math.max(s.inc||0,0.02)*DEG,a=(GEO_ALT+(s.dev||0)*ex())*1e3,pts=[];
+  for(let u=0;u<=360;u+=2){const U=u*DEG;
+    pts.push(Cesium.Cartesian3.fromDegrees(s.lon+Math.atan2(Math.cos(i)*Math.sin(U),Math.cos(U))/DEG,Math.asin(Math.sin(i)*Math.sin(U))/DEG,a));}
+  return pts;
+}
+
+// ---- satellites ----
+function hash(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return (Math.abs(h)%6283)/1000;}
+function plot(){
+  sats.forEach(s=>s.ent&&viewer.entities.remove(s.ent));
+  const q=$('q').value.trim().toLowerCase();
+  for(const s of sats){
+    const c=CAT[s.cat]||CAT.unk;
+    s.ph=s.ph??hash(s.norad||s.name);
+    const hit=!q||s.name.toLowerCase().includes(q)||String(s.norad).includes(q);
+    s.ent=viewer.entities.add({position:new Cesium.CallbackProperty(t=>where(s,tsec(t)),false),show:!off.has(s.cat)&&hit,
+      point:{pixelSize:q&&hit?12:(s.est?7:8),color:s.est?Cesium.Color.fromCssColorString(c.c).withAlpha(.12):Cesium.Color.fromCssColorString(c.c),outlineColor:s.est?Cesium.Color.fromCssColorString(c.c):Cesium.Color.fromCssColorString('#070b10'),outlineWidth:s.est?2:1.5,
+        scaleByDistance:new Cesium.NearFarScalar(1e7,1.6,4e8,.8)},
+      label:{text:s.name,font:'12px IBM Plex Sans',fillColor:Cesium.Color.WHITE,showBackground:true,backgroundColor:Cesium.Color.fromCssColorString('#070b10').withAlpha(.7),
+        pixelOffset:new Cesium.Cartesian2(0,-16),show:!!(q&&hit),distanceDisplayCondition:new Cesium.DistanceDisplayCondition(0,q&&hit?1e9:4e7)}});
+    s.ent._sat=s;
+  }
+  stats();
+}
+function stats(){
+  const n={};sats.forEach(s=>n[s.cat]=(n[s.cat]||0)+1);
+  $('legend').innerHTML=CATS.filter(c=>n[c.k]||off.has(c.k)).map(c=>`<button data-k="${c.k}" class="${off.has(c.k)?'off':''}" aria-pressed="${!off.has(c.k)}" title="${esc(c.d)}">
+    <span class="dot" style="background:${c.c};color:${c.c}"></span><span>${esc(c.l)}</span><span class="n mono">${n[c.k]||0}</span></button>`).join('');
+  const eol=(n.disposed||0)+(n.ns||0)+(n.nsew||0),bad=(n.ns||0)+(n.nsew||0),amb=n.amb||0;
+  $('pct').textContent=eol?Math.round(100*bad/eol)+'%':'—';
+  $('pctTxt').textContent=eol?`${bad} of ${eol} end-of-life satellites with a clear outcome were left in GEO instead of a graveyard orbit.${amb?` ${amb} more are ambiguous.`:''}`:'No end-of-life satellites loaded.';
+  const tot=eol+amb;
+  $('bar').innerHTML=['disposed','ns','nsew','amb'].filter(k=>n[k]).map(k=>`<i style="width:${100*n[k]/tot}%;background:${CAT[k].c}" title="${esc(CAT[k].l)}: ${n[k]}"></i>`).join('');
+}
+$('legend').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  const k=b.dataset.k;off.has(k)?off.delete(k):off.add(k);plot();});
+
+let qt;
+$('q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{plot();
+  const q=$('q').value.trim().toLowerCase();
+  const m=q?sats.filter(s=>s.name.toLowerCase().includes(q)||String(s.norad).includes(q)).slice(0,6):[];
+  $('sugg').innerHTML=m.map((s,i)=>`<button data-i="${sats.indexOf(s)}"><span class="dot" style="display:inline-block;margin-right:8px;vertical-align:-1px;background:${(CAT[s.cat]||CAT.unk).c}"></span>${esc(s.name)} <span class="mono" style="color:var(--mute)">${esc(s.norad)}</span></button>`).join('');},200)});
+$('sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=sats[+b.dataset.i];viewer.selectedEntity=s.ent;fly(s);});
+
+$('ex').addEventListener('input',()=>{$('exv').textContent='×'+ex();drawRings();if(sel)orbit.polyline.positions=orbitPts(sel);});
+$('anim').addEventListener('click',()=>{animOn=!animOn;viewer.clock.shouldAnimate=animOn;
+  $('anim').classList.toggle('on',animOn);$('anim').setAttribute('aria-pressed',animOn);$('anim').textContent=(animOn?'▶':'❚❚')+' N–S drift';});
+$('home').addEventListener('click',()=>{viewer.selectedEntity=undefined;HOME();});
+
+function fly(s){
+  if(viewer.selectedEntity!==s.ent)viewer.selectedEntity=s.ent;
+  const p=where(s,tsec(viewer.clock.currentTime));
+  viewer.camera.flyToBoundingSphere(new Cesium.BoundingSphere(p,1),
+    {offset:new Cesium.HeadingPitchRange(Cesium.Math.toRadians(20),Cesium.Math.toRadians(-68),7500e3),duration:2.4});
+}
+let tourT=null;
+$('tour').addEventListener('click',()=>{
+  if(tourT){clearInterval(tourT);tourT=null;$('tour').classList.remove('on');$('tour').textContent='Tour undisposed';return;}
+  const list=sats.filter(s=>UNDIS.includes(s.cat)&&!off.has(s.cat));if(!list.length)return;
+  let i=0;const go=()=>{const s=list[i++%list.length];viewer.selectedEntity=s.ent;fly(s);};
+  go();tourT=setInterval(go,6000);$('tour').classList.add('on');$('tour').textContent='■ Stop tour';
+});
+
+function emptyInfo(){
+  $('info').innerHTML=`<h2 style="margin-top:0;font-size:20px">Evidence card</h2>
+  <div class="card-model"><model-viewer src="arabsat6a.glb" alt="3D model of the Arabsat 6A satellite" auto-rotate rotation-per-second="18deg" camera-controls disable-zoom interaction-prompt="none" shadow-intensity="0.6" exposure="1.1" camera-orbit="35deg 70deg auto"></model-viewer><span class="cap">Arabsat 6A · Meshy model</span></div>
+  <p class="note">Click any dot on the globe to see why it got its label: last maneuver, behavior, disposal evidence. You'll also see its tilted orbit and its height above Earth.</p>`;
+}
+viewer.selectedEntityChanged.addEventListener(e=>{
+  const s=e&&e._sat;sel=s||null;
+  [model,orbit,radial].forEach(x=>x.show=!!s);
+  if(!s&&orbitOn)orbitStop();
+  viewer.clock.multiplier=orbitOn?2400:(s?1:3600);
+  if(!s){emptyInfo();return;}
+  const c=CAT[s.cat]||CAT.unk;
+  orbit.polyline.positions=orbitPts(s);
+  radial.label.text=`${Math.round(GEO_ALT+(s.dev||0)).toLocaleString()} km`;
+  const v=x=>x==null||x===''?'—':esc(x);
+  const row=(a,b)=>b==null||b===''?'':`<div><b>${a}</b><span>${b}</span></div>`;
+  const beh=s.plan?[s.osc==='yes'?'station-keeping sawtooth in last year':'no station-keeping in last year',s.ns?'N-S control lost':null,s.ew?'E-W control lost':null].filter(Boolean).join(' · '):null;
+  const lnk=s.evLink&&/^https?:\/\//.test(s.evLink)?` <a href="${esc(s.evLink)}" target="_blank" rel="noopener" style="color:var(--acc)">source ↗</a>`:'';
+  $('info').innerHTML=`<h2 style="margin-top:0;font-size:24px">${esc(s.name)}</h2>
+   <span class="tag" style="background:${c.c}">${esc(c.l)}</span>
+   <div class="card-model"><model-viewer src="arabsat6a.glb" alt="3D satellite model" auto-rotate rotation-per-second="18deg" camera-controls disable-zoom interaction-prompt="none" shadow-intensity="0.6" exposure="1.1" camera-orbit="35deg 70deg auto"></model-viewer>
+     <span class="cap">${s.name.toUpperCase().includes('ARABSAT 6A')?'Arabsat 6A · Meshy model':'Model shown: Arabsat 6A (stand-in)'}</span></div>
+   <div class="sk">
+     ${row('Country',s.country&&esc(s.country))}
+     ${row('Launched',s.launch&&esc(s.launch)+' (est.)')}
+     ${row('Last maneuver',s.last?`<span class="mono">${esc(s.last)}</span>`:(s.plan?'none detected':null))}
+     ${row('Disposal',s.rule&&esc(s.rule))}
+     ${row('Behavior',beh&&esc(beh))}
+     ${row('Control lost',s.loss&&(/^2000-01-0[1-9]$/.test(s.loss)?'already lost when tracking starts (2000)':`<span class="mono">${esc(s.loss)}</span>`)+(s.why?' · '+esc(s.why):''))}
+   </div>
+   <div class="ev" style="border-color:${c.c}">${esc(c.d)}</div>
+   ${s.outcome?`<div class="ev" style="border-color:#e7edf3"><b>Checked against outside sources: ${esc(s.outcome)}</b>${s.evSays?'<br>'+esc(s.evSays):''}${lnk}${s.src?`<br><span style="color:var(--mute)">${esc(s.src)}</span>`:''}${s.evFlag?`<br><span style="color:var(--mute)">Note: ${esc(s.evFlag)}</span>`:''}</div>`:''}
+   <dl class="mono"><dt>NORAD ID</dt><dd>${v(s.norad)}</dd>
+   <dt>Longitude</dt><dd>${s.est?'unknown':(+s.lon).toFixed(2)+'°'}</dd>
+   <dt>Final SMA − 42,164</dt><dd>${s.dev!=null?(s.dev>0?'+':'')+(+s.dev).toFixed(1)+' km':'—'}</dd>
+   ${s.region?`<dt>Zone</dt><dd>${esc(s.region)}</dd>`:''}
+   <dt>${s.plan?'Max inclination':'Inclination'}</dt><dd>${s.inc!=null?(+s.inc).toFixed(2)+'°':'—'}</dd>
+   ${s.man!=null?`<dt>Maneuvers (>30 km)</dt><dd>${esc(s.man)}</dd>`:''}
+   ${s.raise?`<dt>Total raise</dt><dd>${esc(s.raise)} km</dd>`:''}
+   ${s.drift!=null?`<dt>SMA drift</dt><dd>${esc(s.drift)} km/day</dd>`:''}
+   ${Object.entries(s.fields||{}).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
+   ${s.est?'<p class="note">Longitude unknown: the sheet has no current elements for this satellite. It is placed evenly around the ring for display (hollow marker), but its height above GEO is real.</p>':'<p class="note">Longitude from RAAN + argument of perigee + mean anomaly − GMST at the latest epoch.</p>'}
+   ${s.notes?`<p class="note">Team note: ${esc(s.notes)}</p>`:''}
+   <div class="row"><button class="btn" id="fly">Fly to satellite</button><button class="btn" id="back">Back to ring</button></div>`;
+  $('right').scrollTop=0;
+  if(!orbitOn)fly(s);
+  $('fly').onclick=()=>fly(s);$('back').onclick=()=>{viewer.selectedEntity=undefined;HOME();};
+});
+
+// ---- data loading ----
+function parseCSV(t){
+  const rows=[];let r=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=ch}
+    else if(ch=='"')q=true;else if(ch==','){r.push(f);f=''}
+    else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;r.push(f);f='';if(r.some(x=>x!==''))rows.push(r);r=[]}
+    else f+=ch}
+  if(f!==''||r.length){r.push(f);rows.push(r)}
+  const h=(rows.shift()||[]).map(x=>x.trim());return rows.map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]])));
+}
+const pick=(o,re)=>{for(const k in o)if(re.test(k)&&o[k]!==''&&o[k]!=null)return o[k];};
+const num=v=>v===undefined||v===''||v===null?null:(isFinite(+v)?+v:null);
+const truthy=v=>/^(1|true|yes|y|t)$/i.test(String(v??'').trim());
+function catOf(r,undis){
+  const raw=String(pick(r,/categor|classif|^status$|disposal_status/i)??'').toLowerCase();
+  if(raw){if(/early|insufficient|unclass/.test(raw))return'unk';if(/attempt|electric|\bep\b|ambig/.test(raw))return'amb';
+    if(/dispos|graveyard|compliant/.test(raw)&&!/undispos|non/.test(raw))return'disposed';
+    if(/both|e-?w|east/.test(raw))return'nsew';if(/n-?s|north|undispos|non/.test(raw))return'ns';if(/active|control/.test(raw))return'active';}
+  if(undis){
+    if(truthy(pick(r,/disposal.?attempt|attempt/i))||(num(pick(r,/maneuver.?count|n_?maneuver/i))>=90))return'amb';
+    return truthy(pick(r,/ew|east.?west/i))?'nsew':'ns';}
+  return'unk';
+}
+function rowToSat(r,undis){
+  const sma=num(pick(r,/^sma|semi.?major/i));
+  let lon=num(pick(r,/^lon|longitude/i));
+  if(lon==null){const a=num(pick(r,/raan|ra_of_asc/i)),b=num(pick(r,/arg.*peri/i)),m=num(pick(r,/mean.?anom/i));
+    if(a!=null&&b!=null&&m!=null)lon=((a+b+m)%360+540)%360-180;}
+  const fields={};for(const k in r)if(r[k]!==''&&r[k]!=null)fields[k]=r[k];
+  return{name:String(pick(r,/object.?name|sat.?name|^name$/i)||pick(r,/norad|cat.?id/i)||'?'),
+    norad:String(pick(r,/norad|cat.?id/i)||''),lon,lat:num(pick(r,/^lat/i)),
+    dev:sma!=null?sma-GEO_R:null,inc:num(pick(r,/^inc/i)),cat:catOf(r,undis),
+    sk:{last:pick(r,/last.?man/i),type:pick(r,/manufact|bus|^type$|object.?type/i),goal:pick(r,/mission|purpose|goal|operator|owner|country/i),
+        disposal:pick(r,/dispos/i),behavior:pick(r,/behav|cadence|control/i)},fields};
+}
+function parseTLE(t){
+  const L=t.split(/\r?\n/).map(s=>s.trimEnd()).filter(Boolean),out=[];
+  for(let i=0;i<L.length;i++){
+    if(L[i].startsWith('1 ')&&L[i+1]&&L[i+1].startsWith('2 ')){
+      const name=i>0&&!L[i-1].startsWith('2 ')?L[i-1].replace(/^0 /,'').trim():L[i].slice(2,7);
+      const l2=L[i+1],inc=+l2.slice(8,16),raan=+l2.slice(17,25),argp=+l2.slice(34,42),ma=+l2.slice(43,51),n=+l2.slice(52,63);
+      const sma=Math.cbrt(398600.4418/Math.pow(n*2*Math.PI/86400,2));
+      out.push({name,norad:l2.slice(2,7).trim(),lon:((raan+argp+ma)%360+540)%360-180,dev:sma-GEO_R,inc,
+        cat:sma>GEO_R+200?'disposed':(Math.abs(sma-GEO_R)>200?'unk':(inc>0.5?'ns':'active')),
+        sk:{last:'—',type:'—',goal:'—',disposal:sma>GEO_R+200?'above GPZ':'—',behavior:'single TLE: rough guess'},
+        fields:{'Mean motion (rev/day)':n.toFixed(5),'Epoch':L[i].slice(18,32).trim()}});
+      i++;}}
+  return out;
+}
+async function load(files){
+  const byId=new Map();let tles=[],names=[];
+  for(const f of files){
+    const t=await f.text();names.push(f.name);
+    if(/^\s*1 \d/m.test(t)&&/^\s*2 \d/m.test(t)&&!/,/.test(t.split('\n')[0])){tles=tles.concat(parseTLE(t));continue;}
+    const undis=/undispos/i.test(f.name);
+    for(const r of parseCSV(t)){const s=rowToSat(r,undis),key=s.norad||s.name,prev=byId.get(key);
+      if(prev){Object.assign(prev.fields,s.fields);if(undis||prev.cat==='unk')prev.cat=s.cat;
+        ['lon','lat','dev','inc'].forEach(k=>{if(prev[k]==null)prev[k]=s[k]});
+        for(const k in s.sk)if(s.sk[k]!=null&&prev.sk[k]==null)prev.sk[k]=s.sk[k];}
+      else byId.set(key,s);}
+  }
+  const all=[...byId.values(),...tles].filter(s=>s.lon!=null);
+  const skipped=byId.size+tles.length-all.length;
+  if(!all.length){status('No rows with a longitude, or RAAN + argument of perigee + mean anomaly, were found.');return;}
+  setSats(all,`Showing ${all.length} satellites from ${esc(names.join(', '))}${skipped?` · ${skipped} rows had no position and were skipped`:''}.`);status('');
+}
+function setSats(list,msg){sats.forEach(s=>s.ent&&viewer.entities.remove(s.ent));sats=list;viewer.selectedEntity=undefined;plot();$('src').innerHTML=msg;}
+
+$('file').addEventListener('change',e=>load([...e.target.files]));
+const d=$('drop');
+['dragenter','dragover'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.add('hot')}));
+['dragleave','drop'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.remove('hot')}));
+d.addEventListener('drop',e=>load([...e.dataTransfer.files]));
+$('tleGo').addEventListener('click',()=>{const s=parseTLE($('tle').value);
+  if(!s.length){status('No valid TLE line pairs found.');return;}setSats(s,`Showing ${s.length} satellites from pasted TLEs.`);status('');});
+
+// ---- Orbit demo: space-fixed (inertial) camera so Earth spins and the satellite circles with it ----
+let orbitOn=false,orbitSpin=null;
+function inertial(sc,time){
+  if(!orbitOn)return;
+  const m=Cesium.Transforms.computeIcrfToFixedMatrix(time);if(!m)return;
+  const off=Cesium.Cartesian3.clone(viewer.camera.position);
+  viewer.camera.lookAtTransform(Cesium.Matrix4.fromRotationTranslation(m),off);
+}
+scene.postUpdate.addEventListener(inertial);
+function orbitStop(){
+  orbitOn=false;viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
+  $('orb').classList.remove('on');$('orb').textContent='🛰 Watch Arabsat 6A orbit';status('');
+}
+$('orb').addEventListener('click',()=>{
+  if(orbitOn){orbitStop();viewer.selectedEntity=undefined;HOME();return;}
+  const s=sats.find(x=>/ARABSAT 6A/i.test(x.name));
+  if(!s){status('Arabsat 6A is not in the loaded data.');return;}
+  if(tourT)$('tour').click();
+  orbitOn=true;viewer.selectedEntity=s.ent;
+  viewer.clock.multiplier=2400;viewer.clock.shouldAnimate=true;animOn=true;
+  $('anim').classList.add('on');$('anim').textContent='▶ N–S drift';
+  viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
+  viewer.camera.setView({destination:Cesium.Cartesian3.fromDegrees(s.lon-40,32,128000e3),
+    orientation:{heading:Cesium.Math.toRadians(20),pitch:Cesium.Math.toRadians(-80),roll:0}});
+  $('orb').classList.add('on');$('orb').textContent='■ Stop orbit view';
+  status('Space-fixed view, 40 minutes per second. Arabsat 6A goes around once a day, keeping pace with Earth’s spin, so it always stays above 30.5°E.');
+});
+$('home').addEventListener('click',()=>{if(orbitOn)orbitStop();});
+$('live').addEventListener('click',async()=>{
+  status('Fetching CelesTrak GEO catalog…');
+  try{const r=await fetch('https://celestrak.org/NORAD/elements/gp.php?GROUP=geo&FORMAT=tle');
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const s=parseTLE(await r.text());if(!s.length)throw new Error('no TLEs');
+    setSats(s,`Showing ${s.length} live satellites from CelesTrak (GEO group). Categories are rough single-TLE guesses; reload the page for classifier results.`);status('');}
+  catch(e){status('CelesTrak fetch failed ('+e.message+'). Paste TLEs instead.');}
+});
+drawRings();emptyInfo();
+status('Loading 362 satellites…');
+fetch('data.json').then(r=>r.json()).then(list=>{list.forEach(s=>{s.anim=s.ns?s.inc:0;});
+  const est=list.filter(s=>s.est).length;
+  setSats(list,`Data: classifier v5.2 · ${list.length} satellites · TLEs to 2025-12-30. ${est} without a current longitude are hollow markers.`);status('');})
+ .catch(()=>status('Could not load data.json.'));
+window.__gpz={viewer,sats:()=>sats};
+}
+</script>
+</body>
+</html>

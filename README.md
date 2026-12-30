@@ -1,21 +1,51 @@
-# GPZ Watch
+# GPZ Watch 3D
 
-Interactive 3D globe (CesiumJS 1.120 from jsDelivr CDN) showing which satellites in the
-Geostationary Protected Zone were never moved to a graveyard orbit.
+Interactive 3D view of the Geostationary Protected Zone, driven by the GPZ Watch spreadsheets.
 
-## Run locally
-    python3 -m http.server 8000
-    # open http://localhost:8000
+**Live:** https://bhavicodey.github.io/gpz-watch/ (add `#present` for the self-playing presentation)
 
-## Deploy
-Static files only (4 files) — works on GitHub Pages, Netlify, Vercel. No Cesium ion token needed.
+The earlier CesiumJS version is kept at https://bhavicodey.github.io/gpz-watch/classic/
 
-## Data
-- Drop `geo-satellites-csv.csv` and `undisposed_only.csv` into "Load your data".
-- Or click "Fetch live GEO from CelesTrak" (needs internet).
-- Loads data.json on start: classifier v5.2, 362 satellites, TLEs to 2025-12-30.
+## Run it locally
+- `python3 -m http.server 8000`, then open http://localhost:8000
+- For one file that opens with a double-click and needs no internet: `npm install`, then `node tools/bundle.mjs`, which writes `dist/GPZ-Watch-3D.html`
 
-## Credits
-- Orbital data: Space-Track.org gp_history (USSF 18th SDS); CelesTrak.
-- Globe: CesiumJS (Apache 2.0), Natural Earth II imagery.
-- Satellite model: Arabsat 6A, generated with Meshy AI.
+In the presentation, arrow keys change scene, space pauses and Esc exits.
+
+## Update the data
+1. In the app: **Load data** accepts the satellite workbook (.xlsx/.csv) or orbital elements (TLE, CelesTrak CSV/JSON).
+2. Permanently: `npm install`, then
+   `node tools/build_data.mjs "satellites.xlsx" "3d plan.xlsx"` and `node tools/bundle.mjs` (writes `dist/GPZ-Watch-3D.html`).
+
+## Use your own spacecraft models
+Open a satellite → Look at the spacecraft → choose a design → **Choose a .glb file**. In Onshape: right-click the part or assembly tab → Export → glTF, binary. The file replaces the stand-in for every satellite of that design and stays in that browser.
+
+## Using it
+Drag to rotate, scroll to zoom, click a marker to open its card, click empty space to close it. `/` opens search, Esc steps back. Click the GEO, Protected Zone or Graveyard labels to see what each region is. Click a status at the bottom to hide or show it. More holds the cross-section chart, How it works, Load data, satellite names and true scale.
+
+## Where things are
+| File | Job |
+|---|---|
+| `data/satellites.json` | Satellite records, built from the spreadsheets. `raw` keeps every filled cell under its own column name |
+| `models/` | The team's spacecraft models, reduced by `tools/shrink_models.mjs` |
+| `src/data.js` | Reads the spreadsheets, compares sheets, holds constants (GEO, ±200 km, ±15°, 235 km) |
+| `src/fleet.js` | Positions (SGP4 elements, recorded longitude or placeholder), markers, trails |
+| `src/scene.js` | Earth, Sun, stars, zone and disposal-line geometry, display scale |
+| `src/camera.js` | Camera moves |
+| `src/explorer.js` | Search, filters, legend |
+| `src/ui.js` | The satellite card and all explanatory text |
+| `src/pathways.js` | Why a satellite was flagged; mission-extension or monitoring pathway |
+| `src/profile.js` | Cross-section chart |
+| `src/models.js`, `inspector.js` | Which model each design uses; spacecraft view and .glb import |
+| `src/tour.js` | Presentation scenes and wording |
+| `src/main.js` | Start-up, selection, views, frame loop |
+
+## Know before you present
+- 133 satellites, including all 39 flagged ones, have no longitude in the spreadsheet. They are drawn hollow at evenly spaced placeholder positions until elements are loaded.
+- Earth is drawn 1.7 times too large and heights are stretched 12 times about GEO. "True scale", under More, removes both. The cross-section is always true to scale.
+- 16 of the 19 designs use the team's Meshy AI models, reduced from 30-88 MB to about 1.5 MB each. Ten are named after a satellite; six are generic, and which design they stand for was assigned here (`TEAM` in `src/models.js`). Designs 3, 6 and 7 are stand-ins built in code. None is Onshape CAD.
+- SKYNET 1 and OPS 1570 are rated Active in the spreadsheet but look abandoned. Review before presenting.
+
+Orbital data: Space-Track.org two-line elements to 30 December 2025. Catalogue: J. McDowell, GCAT.
+
+Third-party: Three.js (MIT), satellite.js (MIT), SheetJS (Apache-2.0), Barlow (OFL), NASA Blue Marble and Black Marble imagery, d3-celestial star catalogue (BSD).
