@@ -285,7 +285,7 @@ $('tour').addEventListener('click',()=>{
 
 function emptyInfo(){
   $('info').innerHTML=`<h2 style="margin-top:0;font-size:20px">Evidence card</h2>
-  <div class="card-model"><model-viewer src="arabsat6a.glb" alt="3D model of the Arabsat 6A satellite" auto-rotate rotation-per-second="18deg" camera-controls disable-zoom interaction-prompt="none" shadow-intensity="0.6" exposure="1.1" camera-orbit="35deg 70deg auto"></model-viewer><span class="cap">Arabsat 6A · Meshy model</span></div>
+  <div class="card-model"><model-viewer src="arabsat6a.glb" alt="3D model of the Arabsat 6A satellite" auto-rotate rotation-per-second="18deg" camera-controls disable-zoom interaction-prompt="none" shadow-intensity="0.6" exposure="1.1" camera-orbit="35deg 70deg auto"></model-viewer><span class="cap">Arabsat 6A</span></div>
   <p class="note">Click any dot on the globe to see why it got its label: last maneuver, behavior, disposal evidence. You'll also see its tilted orbit and its height above Earth.</p>`;
 }
 viewer.selectedEntityChanged.addEventListener(e=>{
