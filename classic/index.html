@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GPZ Watch</title>
-<meta name="claude:search" content="GPZ Watch is a 3D Cesium globe showing satellites in the geostationary ring, colored by whether they were disposed to a graveyard orbit. Users load classifier CSVs or pasted TLEs, filter by disposal category, search by name or NORAD ID, and click a satellite to see its tilted orbit, altitude line, maneuver evidence and a rotating 3D satellite model. It resembles a space-debris tracker or orbital situational-awareness console.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/cesium@1.120.0/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
@@ -305,7 +304,7 @@ viewer.selectedEntityChanged.addEventListener(e=>{
   $('info').innerHTML=`<h2 style="margin-top:0;font-size:24px">${esc(s.name)}</h2>
    <span class="tag" style="background:${c.c}">${esc(c.l)}</span>
    <div class="card-model"><model-viewer src="arabsat6a.glb" alt="3D satellite model" auto-rotate rotation-per-second="18deg" camera-controls disable-zoom interaction-prompt="none" shadow-intensity="0.6" exposure="1.1" camera-orbit="35deg 70deg auto"></model-viewer>
-     <span class="cap">${s.name.toUpperCase().includes('ARABSAT 6A')?'Arabsat 6A · Meshy model':'Model shown: Arabsat 6A (stand-in)'}</span></div>
+     <span class="cap">${s.name.toUpperCase().includes('ARABSAT 6A')?'Arabsat 6A':'Model shown: Arabsat 6A'}</span></div>
    <div class="sk">
      ${row('Country',s.country&&esc(s.country))}
      ${row('Launched',s.launch&&esc(s.launch)+' (est.)')}
@@ -326,7 +325,7 @@ viewer.selectedEntityChanged.addEventListener(e=>{
    ${s.drift!=null?`<dt>SMA drift</dt><dd>${esc(s.drift)} km/day</dd>`:''}
    ${Object.entries(s.fields||{}).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
    ${s.est?'<p class="note">Longitude unknown: the sheet has no current elements for this satellite. It is placed evenly around the ring for display (hollow marker), but its height above GEO is real.</p>':'<p class="note">Longitude from RAAN + argument of perigee + mean anomaly − GMST at the latest epoch.</p>'}
-   ${s.notes?`<p class="note">Team note: ${esc(s.notes)}</p>`:''}
+   ${s.notes?`<p class="note">Note: ${esc(s.notes)}</p>`:''}
    <div class="row"><button class="btn" id="fly">Fly to satellite</button><button class="btn" id="back">Back to ring</button></div>`;
   $('right').scrollTop=0;
   if(!orbitOn)fly(s);

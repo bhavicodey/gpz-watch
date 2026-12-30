@@ -6,7 +6,7 @@ export const isFlagged = s => s.plan === 'noncompliant' || s.outcome === 'noncom
 export const missed = s => s.plan === 'active' && s.man === 0 && s.inc > 5;
 // Facts from outside the project spreadsheets, each with its source.
 export const OUTSIDE = {
-  4250: { goal: 'British military communications', fate: 'Dead since the 1970s, never moved to a graveyard orbit', text: 'Skynet-1A has been dead for decades. It now swings slowly about 105° west, where Earth’s gravity traps drifting satellites, and passes close to working ones.', name: 'BBC investigation, reported by EarthSky, 2024', link: 'https://earthsky.org/earth/skynet-satellite-skynet-1a-uk/' },
+  4250: { fate: 'Dead since the 1970s, never moved to a graveyard orbit', text: 'Skynet-1A has been dead for decades. It now swings slowly about 105° west, where Earth’s gravity traps drifting satellites, and passes close to working ones.', name: 'BBC investigation, reported by EarthSky, 2024', link: 'https://earthsky.org/earth/skynet-satellite-skynet-1a-uk/' },
 };
 const LOST = /total loss|abandoned|control lost|lost control|went dark|loss of contact|could not be salvaged|failed right after/i;
 const LOW = /too low|insufficient clearance|below the 235|non-compliant reorbit/i;

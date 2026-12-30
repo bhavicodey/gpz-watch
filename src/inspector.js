@@ -1,26 +1,26 @@
-// The Spacecraft view: a close-up of one design, and the place to swap in a team CAD export.
-// Any .glb dropped here replaces the stand-in for that design, everywhere in the app, and is
+// The Spacecraft view: a close-up of one design, and the place to swap in a CAD export.
+// Any .glb dropped here replaces the model for that design, everywhere in the app, and is
 // kept in this browser (IndexedDB).
 import * as THREE from 'three';
 import { OrbitControls } from '../vendor/addons/controls/OrbitControls.js';
 import { GLTFLoader } from '../vendor/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from '../vendor/addons/libs/meshopt_decoder.module.js';
-import { buildModel, designOf, TEAM } from './models.js';
+import { buildModel, designOf, MODELS } from './models.js';
 
 const custom = new Map(); // design number -> { name, size, rot, group }
-const team = new Map(), files = new Map(); // design number -> group; file name -> load in progress
+const ready = new Map(), files = new Map(); // design number -> group; file name -> load in progress
 export const customOf = d => custom.get(d) || null;
-export const teamOf = d => (!custom.has(d) && team.has(d) ? TEAM[d] : null);
-// Loads the team model for a design the first time it is needed. Resolves true if it is new.
+export const modelOf = d => (!custom.has(d) && ready.has(d) ? MODELS[d] : null);
+// Loads the detailed model for a design the first time it is needed. Resolves true if it is new.
 export async function ensure(d) {
-  const m = TEAM[d]; if (!m || team.has(d) || custom.has(d)) return false; const u = `models/${m.file}.glb`, inl = window.GPZ_INLINE?.[u];
+  const m = MODELS[d]; if (!m || ready.has(d) || custom.has(d)) return false; const u = `models/${m.file}.glb`, inl = window.GPZ_INLINE?.[u];
   if (!files.has(m.file)) files.set(m.file, (async () => parse(inl ? Uint8Array.from(atob(inl), c => c.charCodeAt(0)).buffer : await (await fetch(u)).arrayBuffer()))());
   try { const g = (await files.get(m.file)).clone(true), o = new THREE.Group(); // wings run along the file's X axis; ours run north-south
     if (!m.spin) g.quaternion.setFromRotationMatrix(m.up ? new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0)) : new THREE.Matrix4().makeRotationZ(Math.PI / 2)); o.add(g); o.updateMatrixWorld(true);
-    const h = new THREE.Raycaster(m.spin ? new THREE.Vector3(0, -5, 0) : new THREE.Vector3(0, 0, -5), m.spin ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(0, 0, 1)).intersectObject(o, true)[0]; o.userData.aft = h ? h.point.getComponent(m.spin ? 1 : 2) : -.4; team.set(d, o); return true; } catch (e) { console.warn('model', m.file, e); files.delete(m.file); return false; }
+    const h = new THREE.Raycaster(m.spin ? new THREE.Vector3(0, -5, 0) : new THREE.Vector3(0, 0, -5), m.spin ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(0, 0, 1)).intersectObject(o, true)[0]; o.userData.aft = h ? h.point.getComponent(m.spin ? 1 : 2) : -.4; ready.set(d, o); return true; } catch (e) { console.warn('model', m.file, e); files.delete(m.file); return false; }
 }
-export function detail(design) { // full-detail model for a design: the team file if one is loaded
-  const c = custom.get(design); if (!c) return team.has(design) ? team.get(design).clone(true) : buildModel(design);
+export function detail(design) { // full-detail model for a design: the .glb if one is loaded
+  const c = custom.get(design); if (!c) return ready.has(design) ? ready.get(design).clone(true) : buildModel(design);
   const g = new THREE.Group(), i = c.group.clone(true); i.rotation.set(...c.rot.map(v => v * Math.PI / 2)); g.add(i); return g;
 }
 const idb = () => new Promise((ok, no) => { const r = indexedDB.open('gpz-watch', 1); r.onupgradeneeded = () => r.result.createObjectStore('models'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
@@ -52,5 +52,5 @@ export class Inspector {
   }
   setWire(on) { this.wire = on; if (on && !this.wm) this.wm = new THREE.MeshBasicMaterial({ color: 0x9fb4c8, wireframe: true, transparent: true, opacity: .35 }); this.model.traverse(o => { if (o.isMesh) { o.userData.mat ??= o.material; o.material = on ? this.wm : o.userData.mat; } }); }
   update(dt) { this.cur = (this.cur ?? 0) + (this.ex - (this.cur ?? 0)) * Math.min(1, dt * 7); for (const p of this.parts) p.position.copy(p.userData.home).addScaledVector(p.userData.out, this.cur * 1.15); this.holder.rotation.z = this.lean || 0; this.holder.scale.setScalar((this.fit ?? 1) * (1 - .32 * this.cur)); if (this.spin) this.holder.rotation.y += dt * .16; this.controls.update(); }
-  info() { const d = designOf(this.design); return { d, team: teamOf(this.design), c: customOf(this.design), tris: this.tris, parts: this.parts.length }; }
+  info() { const d = designOf(this.design); return { d, detailed: modelOf(this.design), c: customOf(this.design), tris: this.tris, parts: this.parts.length }; }
 }

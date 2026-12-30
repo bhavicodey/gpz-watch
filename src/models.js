@@ -1,6 +1,5 @@
-// Spacecraft geometry, built in code. These are STAND-INS that follow the 19 designs in the
-// team's model plan; none is an import of an engineering CAD file. A team .glb can replace any
-// of them from the Model view (see inspector.js).
+// Spacecraft geometry, built in code: simplified shapes for the 19 designs in the model plan.
+// None is an engineering CAD file. A .glb can replace any of them (see inspector.js).
 // Local axes: +Y north (solar wings), +Z towards Earth, +X east. Wingspan is about 2 units.
 import * as THREE from 'three';
 import { mergeGeometries } from '../vendor/addons/utils/BufferGeometryUtils.js';
@@ -26,16 +25,16 @@ export const DESIGNS = {
   18: { name: 'Spanish comsat',                ref: 'HISPASAT 30W-6',    make: box, o: { p: 5, d: 'EW', r: .21, top: true } },
   19: { name: 'Canadian high-throughput comsat', ref: 'TELSTAR 19V',     make: box, o: { p: 5, d: 'EW2', r: .23, bus: [.27, .4, .34] } },
 };
-// Models the team made (Meshy AI, December 2026), reduced for the web by tools/shrink_models.mjs.
+// Detailed models, reduced for the web by tools/shrink_models.mjs.
 // `named`: the file name says which satellite it follows. The rest are generic comsats, and which
 // design each one stands for is our choice. `up`: the model's own +Y side faces Earth, not +Z.
 // `spin`: a drum that spins about its own north-south axis, so its engine points south.
-export const TEAM = {
-  1: { file: 'arabsat-6a', named: true, mb: 33.6 }, 2: { file: 'palapa-b4', named: true, spin: true, mb: 45.3 }, 4: { file: 'goes-16', named: true, mb: 84.1 },
-  5: { file: 'gorizont', named: true, up: true, mb: 74.6 }, 9: { file: 'wgs', named: true, up: true, mb: 70.5 }, 14: { file: 'gsat-31', named: true, up: true, mb: 51.0 },
-  15: { file: 'express-am6', named: true, up: true, mb: 47.1 }, 17: { file: 'inmarsat', named: true, up: true, mb: 63.7 }, 19: { file: 'telstar', named: true, up: true, mb: 55.4 },
-  8: { file: 'comsat', mb: 61.9 }, 10: { file: 'comms-b', up: true, mb: 71.0 }, 11: { file: 'comms-e', mb: 48.1 }, 12: { file: 'comms-a', mb: 34.3 },
-  13: { file: 'comms-c', mb: 38.9 }, 16: { file: 'comms-f', mb: 39.9 }, 18: { file: 'comms-d', mb: 30.9 },
+export const MODELS = {
+  1: { file: 'arabsat-6a', named: true }, 2: { file: 'palapa-b4', named: true, spin: true }, 4: { file: 'goes-16', named: true },
+  5: { file: 'gorizont', named: true, up: true }, 9: { file: 'wgs', named: true, up: true }, 14: { file: 'gsat-31', named: true, up: true },
+  15: { file: 'express-am6', named: true, up: true }, 17: { file: 'inmarsat', named: true, up: true }, 19: { file: 'telstar', named: true, up: true },
+  8: { file: 'comsat' }, 10: { file: 'comms-b', up: true }, 11: { file: 'comms-e' }, 12: { file: 'comms-a' },
+  13: { file: 'comms-c' }, 16: { file: 'comms-f' }, 18: { file: 'comms-d' },
 };
 export const designOf = n => DESIGNS[n] || DESIGNS[1];
 

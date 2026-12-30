@@ -1,6 +1,7 @@
 // GPZ Watch 3D: start-up, selection, views and the frame loop. The parts live beside this file:
 // data (spreadsheets), fleet (positions, markers, trails), scene (Earth, orbits), camera,
 // explorer (search and filters), ui (card and text), inspector (spacecraft), profile (chart), tour.
+import { setKnown } from './purposes.js';
 import * as THREE from 'three';
 import { RoomEnvironment } from '../vendor/addons/environments/RoomEnvironment.js';
 import { STATUS, above, devAgreement, parseSheets, workbookSheets, GEO_SMA, DISPOSAL_KM } from './data.js';
@@ -24,6 +25,7 @@ async function start() {
   let done = 0; const step = p => p.then(v => { $('boot').querySelector('b').style.width = ++done / 6 * 100 + '%'; return v; });
   const getJSON = async p => inline[p] ?? (await fetch(p)).json(), getTex = n => new THREE.TextureLoader().loadAsync(inline[`assets/${n}.jpg`] ?? `assets/${n}.jpg`);
   const [list0, stars, day, night, water, height] = await Promise.all([getJSON('data/satellites.json'), getJSON('data/stars.json'), getTex('earth-day'), getTex('earth-night'), getTex('earth-water'), getTex('earth-height')].map(step));
+  setKnown(list0.map(s => s.id));
   let list = list0; day.colorSpace = THREE.SRGBColorSpace; for (const t of [day, night, water, height]) { t.anisotropy = 8; t.wrapS = THREE.RepeatWrapping; }
   Object.assign(renderer, { toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.08 }); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const env = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;

@@ -18,4 +18,4 @@ Static files only (4 files) — works on GitHub Pages, Netlify, Vercel. No Cesiu
 ## Credits
 - Orbital data: Space-Track.org gp_history (USSF 18th SDS); CelesTrak.
 - Globe: CesiumJS (Apache 2.0), Natural Earth II imagery.
-- Satellite model: Arabsat 6A, generated with Meshy AI.
+- Satellite model: Arabsat 6A, made with Meshy.
