@@ -4,7 +4,7 @@
 import { setKnown } from './purposes.js';
 import * as THREE from 'three';
 import { RoomEnvironment } from '../vendor/addons/environments/RoomEnvironment.js';
-import { STATUS, above, devAgreement, parseSheets, workbookSheets, GEO_SMA, DISPOSAL_KM } from './data.js';
+import { STATUS, above, totals, NEEDS, parseSheets, workbookSheets, GEO_SMA, DISPOSAL_KM } from './data.js';
 import { RAD, G, stretch, earthR, drawR, eq, gmst, sunDir, makeEarth, makeStars, makeOrbits, makeNotes, fatLine, setPoints, setLineRes, drawTo } from './scene.js';
 import { Fleet } from './fleet.js';
 import { Rig } from './camera.js';
@@ -43,7 +43,7 @@ async function start() {
   const beams = [[-155, 20], [-105, 34], [-70, -30], [-18, 28], [20, -33], [70, 13], [115, -31], [150, 36]].map(([lo, la]) => { const l = fatLine([new THREE.Vector3(), new THREE.Vector3(1, 0, 0)], 0xea5a4a, 1.3, .7, { dashed: true, dashSize: .9, gapSize: .7 }); l.userData.st = [lo * RAD, la * RAD]; root.add(l); return l; });
 
   // ---------- state ----------
-  let view = 'globe', sel = null, model = null, branch = null, demo = null, tab = 'sum', pathT = 0, region = null, lit = null, hot = null, noteA = 0, lastTouch = performance.now(), dev = devAgreement(list), match = () => true;
+  let view = 'globe', sel = null, model = null, branch = null, demo = null, tab = 'sum', pathT = 0, region = null, lit = null, hot = null, noteA = 0, lastTouch = performance.now(), match = () => true;
   const layers = { geo: true, zone: true, grave: true, trails: true, names: false }, vis = { geo: 0, zone: 0, grave: 0, dim: 0, cut: 0 }, show = { geo: 1, zone: .8, grave: 1, dim: 1, cut: 1 }; let spot = { geo: 24, grv: -14 }, intro = calm ? 1 : 0, sGoal = 1;
   const area = () => { const W = innerWidth, H = innerHeight, tour = document.body.classList.contains('tour'), m = W < 760, side = !tour && ((sel && !demo && view !== 'model') || view === 'model'); return { W, H, l: 0, r: side && !m ? 356 : 0, t: tour ? 0 : view === 'model' && m ? 190 : 50, b: tour ? H * (m ? .34 : .2) : side && m ? H * .5 : view === 'model' ? 10 : m ? 130 : 84 }; };
   const rig = new Rig(camera, $('gl'), root, area, calm), insp = new Inspector($('gl'), env), profile = makeProfile($('profile'), s => select(s.id), hover);
@@ -67,7 +67,7 @@ async function start() {
     else if (!o.stay && (had || o.home)) { rig.base = sunBase(); rig.go(HOME, o.ms ?? 2200); }
     if (!tour.on) setAddress(x ? '#norad-' + id : '#');
   }
-  function drawCard(keep) { const b = $('cbody'), y = b.scrollTop; b.innerHTML = card(sel.s, sel, fleet, { tab, branch, dev }); b.scrollTop = keep ? y : 0; }
+  function drawCard(keep) { const b = $('cbody'), y = b.scrollTop; b.innerHTML = card(sel.s, sel, fleet, { tab, branch }); b.scrollTop = keep ? y : 0; }
   $('card').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
     if (d.tab) { tab = d.tab; if (tab !== 'why' && branch) { branch = null; rig.go({ x: sel, off: lift(sel, OFFS.base) }, 1500); } drawCard(); $('card').querySelector(`[data-tab=${d.tab}]`).focus({ preventScroll: true }); }
@@ -100,13 +100,13 @@ async function start() {
   function setRegion(r) { region = r === region ? null : r; $('info').hidden = !region; if (region) { const [h, p] = REGIONS[region]; $('info').innerHTML = `<h2>${h}</h2><p>${p}</p><button type="button">Close</button>`; $('info').querySelector('button').onclick = () => setRegion(null); } }
 
   const explorer = makeExplorer({ getList: () => list, fleet, onSelect: id => { explorer.clearText(); select(id); }, onHover: id => hot = id, onChange: (m, l) => { match = m; lit = l; profile.set(list, s => fleet.key(s), m); if (sel) path.material.color.set(STATUS[fleet.key(sel.s)].color); } });
-  const summary = () => { $('sum').innerHTML = `<b>${list.length} satellites loaded.</b> ${list.filter(s => s.plan === 'noncompliant').length} look undisposed.`; const n = fleet.items.filter(x => x.src === 'placeholder').length; $('open').textContent = n ? `Open marks (${n}): position not recorded` : ''; };
+  const summary = () => { const T = totals(list), n = fleet.items.filter(x => x.src === 'placeholder').length; $('sum').innerHTML = `<b>${T.all} retired satellites.</b> ${T.noncompliant} are Non-Compliant.`; $('open').textContent = n === list.length ? 'Heights are from the data. Places along the ring are illustrative' : n ? `Open marks (${n}): position not recorded` : ''; };
 
   // ---------- pointing at things ----------
   const V1 = new THREE.Vector3(), scr = v => { V1.copy(v).project(camera); return [(V1.x + 1) / 2 * innerWidth, (1 - V1.y) / 2 * innerHeight, V1.z]; }, ow = v => v.clone().applyQuaternion(root.quaternion);
   const behindEarth = p => { const o = camera.position, d = p.clone().sub(o), L = d.length(); d.divideScalar(L); const b = o.dot(d), D = b * b - o.lengthSq() + earthR() ** 2; return D > 0 && -b - Math.sqrt(D) > 0 && -b - Math.sqrt(D) < L; };
-  const nearest = (x, y, r = 14) => { let best = null, m = r * r; for (const i of fleet.items) { if (!i.on || i === sel) continue; const [a, b, z] = scr(ow(i.pos)); if (z > 1) continue; const d = (a - x) ** 2 + (b - y) ** 2 - (i.k === 'active' ? 0 : 30); if (d < m && !behindEarth(ow(i.pos))) { m = d; best = i; } } return best; };
-  function hover(s, x, y) { const h = $('tip'); if (!s) { h.classList.remove('on'); return; } h.innerHTML = `${esc(s.name)}<small>${STATUS[fleet.key(s)].label}, ${km(above(s))} from GEO</small>`; h.style.left = Math.min(innerWidth - 230, x + 14) + 'px'; h.style.top = Math.max(8, y - 52) + 'px'; h.classList.add('on'); }
+  const nearest = (x, y, r = 14) => { let best = null, m = r * r; for (const i of fleet.items) { if (!i.on || i === sel) continue; const [a, b, z] = scr(ow(i.pos)); if (z > 1) continue; const d = (a - x) ** 2 + (b - y) ** 2 - (i.k === 'unverified' ? 0 : 30); if (d < m && !behindEarth(ow(i.pos))) { m = d; best = i; } } return best; };
+  function hover(s, x, y) { const h = $('tip'); if (!s) { h.classList.remove('on'); return; } h.innerHTML = `${esc(s.name)}<small>${STATUS[fleet.key(s)].label}${s.peri == null ? '' : `, lowest point ${km(s.peri)}`}</small>`; h.style.left = Math.min(innerWidth - 230, x + 14) + 'px'; h.style.top = Math.max(8, y - 52) + 'px'; h.classList.add('on'); }
   let down = null; const touch = () => { lastTouch = performance.now(); }; for (const e of ['pointerdown', 'wheel', 'keydown']) addEventListener(e, touch, { passive: true });
   $('gl').addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; if (tour.on) tour.hold(); });
   $('gl').addEventListener('pointermove', e => { if (view !== 'globe' || tour.on || e.buttons || e.pointerType === 'touch') { hot = null; return hover(null); } const i = nearest(e.clientX, e.clientY); hot = i ? i.s.id : null; hover(i?.s, e.clientX, e.clientY); $('gl').style.cursor = i ? 'pointer' : ''; });
@@ -153,15 +153,15 @@ async function start() {
     }
     for (const [k, e] of cache) if (e._on !== frameNo) { e.remove(); cache.delete(k); } if (br._on !== frameNo) br.remove(); if (view !== 'model') lead.remove();
   }
-  let byRank = []; const rank = () => { const r = { noncompliant: 0, ambiguous: 1, compliant: 2, unverified: 3, active: 4 }; byRank = [...fleet.items].sort((a, b) => r[a.k] - r[b.k]); };
+  let byRank = []; const rank = () => { const r = { noncompliant: 0, ambiguous: 1, compliant: 2, unverified: 3 }; byRank = [...fleet.items].sort((a, b) => r[a.k] - r[b.k]); };
 
   // ---------- presentation ----------
   let keep = null;
-  const tour = makeTour({
+  const tour = makeTour({ list: () => list,
     enter() { keep = { rate, playing, frame: earthFrame, mode: fleet.mode }; select(null, { stay: true }); setView('globe'); fleet.mode = 'plan'; fleet.paint(); explorer.clear(); rate = 480; earthFrame = false; if (!calm) setPlay(true); rig.base = sunBase(); },
     leave() { rate = keep.rate; setPlay(keep.playing); earthFrame = keep.frame; fleet.mode = keep.mode; fleet.paint(); explorer.refresh(); Object.assign(show, { geo: 1, zone: .8, grave: 1, dim: 1, cut: 1 }); spot = { geo: 24, grv: -14 }; setTrue(false); setView('globe'); select(null, { home: true }); },
     reset(tr) { setTrue(tr); setView('globe'); }, show({ at, ...v }) { Object.assign(show, v); spot = { geo: 24, grv: -14, ...at }; }, scale() { setTrue(true); },
-    free(az, el, z) { select(null, { stay: true }); rig.go({ az, el, z }, 3200); }, pick(id, o) { select(id, { ...o, ms: 3400 }); }, demo(b) { select(43562, { demo: b, ms: 3400 }); }, section() { select(null, { stay: true }); rig.go({ az: 0, el: 60, z: 1.6 }, 1500); setView('section'); },
+    free(az, el, z) { select(null, { stay: true }); rig.go({ az, el, z }, 3200); }, pick(id, o) { select(id, { ...o, ms: 3400 }); }, demo(b) { select(26824, { demo: b, ms: 3400 }); }, section() { select(null, { stay: true }); rig.go({ az: 0, el: 60, z: 1.6 }, 1500); setView('section'); },
   });
   $('bTour').onclick = () => tour.start(); $('bMethod').onclick = () => { pop(null); $('dMethod').innerHTML = method(list); $('dMethod').showModal(); };
 
@@ -170,9 +170,9 @@ async function start() {
   const replay = () => { if (!calm) fleet.marks.material.uniforms.app.value = 0; };
   function useElements(text) { const r = fleet.loadElements(text); if (!r.read) throw new Error('no orbital elements were found in it'); explorer.refresh(); summary(); rank(); if (sel) { fleet.pick(sel, t); drawCard(true); } replay(); return `${r.read} element sets read. ${fleet.items.filter(x => x.rec).length} of ${list.length} satellites now use computed positions.`; }
   function useRows(rows) {
-    const good = rows.filter(s => s.fin != null && s.plan); if (!good.length) throw new Error('no satellite rows were found. It needs NORAD, Satellite, plan_label (baseline) and Final SMA (km) columns');
-    const m = new Map(list.map(s => [s.id, s])); let add = 0, up = 0; for (const s of good) { const o = m.get(s.id); s.inc ??= 0; if (o) { up++; m.set(s.id, { ...s, raw: { ...o.raw, ...s.raw }, design: s.design ?? o.design, designNote: s.designNote ?? o.designNote, evidence: s.evidence ?? o.evidence, gcat: s.gcat ?? o.gcat, split: s.split ?? o.split }); } else { add++; m.set(s.id, s); } }
-    select(null); list = [...m.values()]; dev = devAgreement(list); fleet.setList(list); explorer.options(); explorer.refresh(); summary(); rank(); replay(); return `${good.length} satellites read: ${add} added, ${up} replaced.${rows.length > good.length ? ` ${rows.length - good.length} rows skipped because they had no orbit height or rating.` : ''}`;
+    const good = rows.filter(s => s.plan); if (!good.length) throw new Error('no satellite rows were found. It needs these columns: ' + NEEDS.join(', '));
+    const m = new Map(list.map(s => [s.id, s])); let add = 0, up = 0; for (const s of good) { const o = m.get(s.id); if (o) { up++; m.set(s.id, { ...s, country: s.country ?? o.country, alias: s.alias ?? o.alias, inc: s.inc ?? o.inc, design: s.design ?? o.design, evidence: s.evidence ?? o.evidence, evidenceLabel: s.evidenceLabel ?? o.evidenceLabel }); } else { add++; m.set(s.id, s); } }
+    select(null); list = [...m.values()]; fleet.setList(list); explorer.options(); explorer.refresh(); summary(); rank(); replay(); return `${good.length} satellites read: ${add} added, ${up} replaced.${rows.length > good.length ? ` ${rows.length - good.length} rows skipped because they had no label.` : ''}`;
   }
   async function load(f) {
     const m = $('loadMsg'); m.textContent = `Reading ${f.name}`; try {

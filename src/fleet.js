@@ -1,16 +1,16 @@
 // Where every satellite is drawn, and how. Three position sources, never mixed up:
 //   'tle'         propagated with SGP4/SDP4 from elements the viewer loads
 //   'longitude'   the longitude recorded in the spreadsheet
-//   'placeholder' no position in the data: spaced evenly round the orbit and drawn hollow
+//   'placeholder' no position in the data: spaced evenly round the orbit
 import * as THREE from 'three';
 import { twoline2satrec, json2satrec, propagate } from '../vendor/satellite.es.js';
-import { STATUS, GEO_SMA, above, meanMotionRad } from './data.js';
+import { STATUS, GEO_SMA, above, radius, meanMotionRad } from './data.js';
 import { lowDetail } from './models.js';
 import { RAD, G, drawR, eq, gmst } from './scene.js';
 
 const HOLD_KM = 15; // closer to GEO than this, a recorded longitude is held rather than drifted
 const W_EARTH = 7.2921159e-5;
-const SHAPE = { active: 0, compliant: 0, unverified: 0, ambiguous: 1, noncompliant: 2 };
+const SHAPE = { compliant: 0, unverified: 0, ambiguous: 1, noncompliant: 2 };
 const SEG = 9; // straight pieces in each trail
 
 export class Fleet {
@@ -26,7 +26,7 @@ export class Fleet {
       const src = s.lon != null ? 'longitude' : 'placeholder';
       const a0 = g0 + (s.lon != null ? s.lon : (order.get(s.id) * 360 / none.length) - 180) * RAD;
       const prev = old.get(s.id);
-      return { s, i, src: prev?.rec ? 'tle' : src, base: src, rec: prev?.rec || null, a0, n: meanMotionRad(s.fin ?? GEO_SMA), hold: s.lon != null && Math.abs(above(s) ?? 0) <= HOLD_KM, tilt: 0, want: 0, node: 0, a: prev?.a, pos: new THREE.Vector3(), on: true, size: 1, r: 0 };
+      return { s, i, src: prev?.rec ? 'tle' : src, base: src, rec: prev?.rec || null, a0, n: meanMotionRad(radius(s)), hold: s.lon != null && Math.abs(above(s) ?? 0) <= HOLD_KM, tilt: 0, want: 0, node: 0, a: prev?.a, pos: new THREE.Vector3(), on: true, size: 1, r: 0 };
     });
     this.byId = new Map(this.items.map(x => [x.s.id, x]));
     // instanced models, one mesh per design
@@ -63,10 +63,12 @@ export class Fleet {
       vertexShader: `attribute vec4 col;varying vec4 c;void main(){c=col;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`, fragmentShader: `uniform float op;varying vec4 c;void main(){gl_FragColor=vec4(c.rgb,c.a*op);}` }));
     this.trails.frustumCulled = false; this.trails.renderOrder = 4; this.group.add(this.trails);
   }
-  key(s) { return this.mode === 'plan' ? s.plan || 'unverified' : s.outcome || 'active'; }
+  key(s) { return s.plan || 'unverified'; }
+  // Hollow means "placeholder position", so it is only used when some satellites have a real one.
+  hollow(x) { return x.src === 'placeholder' && this.items.some(o => o.src !== 'placeholder'); }
   paint() {
     const c = new THREE.Color();
-    for (const x of this.items) { const k = this.key(x.s); x.k = k; x.c = c.set(STATUS[k].color).clone(); this.aC.setXYZ(x.i, x.c.r, x.c.g, x.c.b); x.shape = SHAPE[k]; x.hollow = x.src === 'placeholder' ? 1 : 0; x.full = 1; x.size = k === 'noncompliant' ? 1.5 : 1.05; }
+    for (const x of this.items) { const k = this.key(x.s); x.k = k; x.c = c.set(STATUS[k].color).clone(); this.aC.setXYZ(x.i, x.c.r, x.c.g, x.c.b); x.shape = SHAPE[k]; x.hollow = this.hollow(x) ? 1 : 0; x.full = 1; x.size = k === 'noncompliant' ? 1.5 : 1.05; }
     this.aC.needsUpdate = true;
   }
   filter(fn) { for (const x of this.items) x.on = fn(x.s, x); }
@@ -85,7 +87,7 @@ export class Fleet {
   }
   place(x, t, out) {
     if (x.rec) { const p = this.raw(x, t); if (p) { const d = Math.hypot(p.x, p.y, p.z); x.r = d; return out.set(p.x, p.z, -p.y).multiplyScalar(drawR(d) / d); } }
-    const dt = (t - this.t0) / 1000, a = x.hold ? x.a0 + (gmst(this.t0) + W_EARTH * dt - gmst(this.t0)) : x.a0 + x.n * dt, r = drawR(x.r = x.s.fin ?? GEO_SMA);
+    const dt = (t - this.t0) / 1000, a = x.hold ? x.a0 + (gmst(this.t0) + W_EARTH * dt - gmst(this.t0)) : x.a0 + x.n * dt, r = drawR(x.r = radius(x.s));
     if (x.tilt < .001) return out.copy(eq(r, a));
     // A selected satellite is shown on a plane tilted by its highest recorded inclination.
     const u = a - x.node, i = x.s.inc * RAD * x.tilt, N = eq(1, x.node), T = eq(1, x.node + Math.PI / 2);
@@ -95,7 +97,7 @@ export class Fleet {
   pick(x, t) { if (this.picked) this.picked.want = 0; this.picked = x; if (x) { if (x.tilt < .01) x.node = this.angle(x, t); x.want = 1; } }
   orbitOf(x, t) { // closed path for the picked satellite, in the space frame
     if (x.rec) { const P = 2 * Math.PI / (x.rec.no_kozai ?? x.rec.no) * 60000, pts = []; for (let i = 0; i <= 180; i++) { const p = this.raw(x, t + (i / 180 - .5) * P); if (!p) return null; const d = Math.hypot(p.x, p.y, p.z); pts.push(new THREE.Vector3(p.x, p.z, -p.y).multiplyScalar(drawR(d) / d)); } return pts; }
-    const r = drawR(x.s.fin ?? GEO_SMA), i = (x.s.inc || 0) * RAD * x.tilt, N = eq(1, x.node), T = eq(1, x.node + Math.PI / 2).multiplyScalar(Math.cos(i)).add(new THREE.Vector3(0, Math.sin(i), 0));
+    const r = drawR(radius(x.s)), i = (x.s.inc || 0) * RAD * x.tilt, N = eq(1, x.node), T = eq(1, x.node + Math.PI / 2).multiplyScalar(Math.cos(i)).add(new THREE.Vector3(0, Math.sin(i), 0));
     return Array.from({ length: 181 }, (_, k) => { const u = k / 180 * 2 * Math.PI; return N.clone().multiplyScalar(Math.cos(u) * r).addScaledVector(T, Math.sin(u) * r); });
   }
   // hide: the selected satellite (drawn separately in full detail). near: camera distance to it.
@@ -114,7 +116,7 @@ export class Fleet {
     if (this.trails.visible) {
       let n = 0; const step = 4.2 * RAD / SEG, app = this.marks.material.uniforms.app.value;
       for (const x of this.items) {
-        this.normal(x, t, h); const a = x.a * (x.k === 'active' ? .3 : .62) * Math.min(1, Math.max(0, (app - x.seq - .2) * 3));
+        this.normal(x, t, h); const a = x.a * (x.k === 'unverified' ? .3 : .62) * Math.min(1, Math.max(0, (app - x.seq - .2) * 3));
         for (let k = 0; k < SEG; k++) for (let m = 0; m < 2; m++) { const b = -(k + m) * step, cb = Math.cos(b), sb = Math.sin(b); q.crossVectors(h, x.pos); v.copy(x.pos).multiplyScalar(cb).addScaledVector(q, sb); this.tP.setXYZ(n, v.x, v.y, v.z); this.tC.setXYZW(n, x.c.r, x.c.g, x.c.b, a * (1 - (k + m) / SEG) ** 1.5); n++; }
       }
       this.tP.needsUpdate = this.tC.needsUpdate = true;

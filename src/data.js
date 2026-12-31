@@ -9,20 +9,14 @@ export const MU = 398600.4418;     // km^3/s^2
 export const R_EARTH = 6378.137;   // km
 
 export const STATUS = {
-  active:       { key: 'active',       label: 'Active',        long: 'Active (not at end of life)', color: '#c3d3e3' },
-  compliant:    { key: 'compliant',    label: 'Compliant',     long: 'Compliant',                   color: '#35c9c4' },
-  noncompliant: { key: 'noncompliant', label: 'Non-Compliant', long: 'Potentially Non-Compliant',   color: '#ff5f4d' },
-  ambiguous:    { key: 'ambiguous',    label: 'Ambiguous',     long: 'Ambiguous',                   color: '#f0a13a' },
-  unverified:   { key: 'unverified',   label: 'Unverified',    long: 'No usable source',            color: '#7d8894' },
+  compliant:    { key: 'compliant',    label: 'Compliant',     long: 'Compliant',            color: '#35c9c4' },
+  noncompliant: { key: 'noncompliant', label: 'Non-Compliant', long: 'Non-Compliant',        color: '#ff5f4d' },
+  ambiguous:    { key: 'ambiguous',    label: 'Ambiguous',     long: 'Ambiguous',            color: '#f0a13a' },
+  unverified:   { key: 'unverified',   label: 'No data',       long: 'Not enough tracking data', color: '#7d8894' },
 };
 export const statusKey = v => {
-  const s = String(v || '').toLowerCase();
-  if (s.startsWith('active')) return 'active';
-  if (s.startsWith('non-compliant')) return 'noncompliant';
-  if (s.startsWith('compliant')) return 'compliant';
-  if (s.startsWith('ambiguous')) return 'ambiguous';
-  if (s.startsWith('unverified')) return 'unverified';
-  return null;
+  const s = String(v || '').trim().toLowerCase();
+  return s.startsWith('non-compliant') ? 'noncompliant' : s.startsWith('compliant') ? 'compliant' : s.startsWith('ambiguous') ? 'ambiguous' : s.startsWith('no data') ? 'unverified' : null;
 };
 
 const day = v => {
@@ -31,7 +25,7 @@ const day = v => {
   if (typeof v === 'number') return new Date(Math.round((v - 25569) * 86400000)).toISOString().slice(0, 10);
   return String(v).slice(0, 10);
 };
-const num = v => (v === null || v === undefined || v === '' || isNaN(+v) ? null : +v);
+const num = v => { if (v === null || v === undefined || v === '') return null; const n = +String(v).replace(/,/g, ''); return isNaN(n) ? null : n; };
 const txt = v => (v === null || v === undefined || String(v).trim() === '' ? null : String(v).trim());
 
 // rows: array of arrays. Finds the header row by the NORAD column, wherever it sits.
@@ -46,60 +40,34 @@ function table(rows) {
   }).filter(o => num(o.NORAD ?? o['NORAD ID']));
 }
 
-// Every filled cell for one satellite, sheet by sheet, under the spreadsheet's own column names.
-const isDate = k => /date|last maneuver$|next maneuver$/i.test(k) && !/days|gcat/i.test(k);
-function rawFields(sheets, id) {
-  const out = {};
-  for (const n in sheets) {
-    const o = sheets[n].get(id); if (!o) continue; const f = {};
-    for (const k in o) if (txt(o[k]) !== null) f[k] = typeof o[k] === 'number' && isDate(k) && o[k] > 20000 ? day(o[k]) : o[k];
-    if (Object.keys(f).length > 1) out[n] = f;
-  }
-  return out;
-}
-// Where two sheets describe the same satellite differently. Nothing is overwritten: the
-// "Satellite Data" value is the one used, and the other is listed beside it.
-export function conflicts(raw) {
-  const m = raw['Satellite Data'] || {}, g = raw['GCAT Match'] || {}, p = raw['All Satellites'] || {}, r = [];
-  const norm = v => String(v ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
-  if (p.Country && m['Country of Origin'] && norm(p.Country) !== norm(m['Country of Origin'])) r.push(['Country', m['Country of Origin'], p.Country, 'All Satellites']);
-  if (p['Launch Year'] && m['Launch Year (Est.)'] && +p['Launch Year'] !== +m['Launch Year (Est.)']) r.push(['Launch year', m['Launch Year (Est.)'], p['Launch Year'], 'All Satellites']);
-  const gy = /^\d{4}/.exec(g['Launch Date'] || '')?.[0]; if (gy && m['Launch Year (Est.)'] && +gy !== +m['Launch Year (Est.)']) r.push(['Launch year', m['Launch Year (Est.)'], gy, 'GCAT Match']);
-  const a = norm(m.Satellite), b = norm(g['GCAT Name']); if (b && !a.includes(b) && !b.includes(a)) r.push(['Name', m.Satellite, g['GCAT Name'], 'GCAT Match']);
-  return r;
+// The final sheet is found by its columns, so its tab can have any name.
+const SMA = 'Final SMA above GEO (km)', PERI = 'Final perigee above GEO (km)', GPERI = 'GCAT perigee above GEO (km)';
+export const NEEDS = ['NORAD', 'Satellite', 'Label', SMA, PERI];
+const MONTH = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+// "2015 Jan 20", "2005 Sep?", "2025 Q3?" or "2003?" as a decimal year. mid: used when no month is given.
+export function decimalYear(v, mid = .5) {
+  const m = /^(\d{4})(?:\s+(?:Q(\d)|([A-Za-z]{3})[a-z]*(?:\s+(\d+))?))?/.exec(String(v ?? '').trim()); if (!m) return null;
+  return +m[1] + (m[2] ? (+m[2] - .5) / 4 : m[3] ? ((MONTH[m[3].toLowerCase()] ?? 6) + (m[4] ? (+m[4] - 1) / 31 : .5)) / 12 : mid);
 }
 
-// sheets: { sheetName: rows[][] } from the main workbook and, if present, the model plan.
-export function parseSheets(sheets) {
-  const main = table(sheets['Satellite Data'] || Object.values(sheets)[0] || []);
-  const by = (n) => new Map(table(sheets[n] || []).map(o => [num(o.NORAD), o]));
-  const ev = by('Label Evidence'), gc = by('GCAT Match'), sp = by('Split'), md = by('All Satellites');
-  const all = { 'Satellite Data': new Map(main.map(o => [num(o.NORAD ?? o['NORAD ID']), o])), 'To Review': by('To Review'), 'Label Evidence': ev, 'GCAT Match': gc, Split: sp, 'All Satellites': md };
-  return main.map(o => {
-    const id = num(o.NORAD ?? o['NORAD ID']), e = ev.get(id), g = gc.get(id), m = md.get(id);
-    const loss = day(o['Control Loss Date']), notes = txt(o.Notes);
+// sheets: { sheetName: rows[][] }. extras: details that are not in the final sheet (operator country,
+// drawing, tilt, outside evidence), keyed by NORAD ID. See tools/extras.json.
+export function parseSheets(sheets, extras = {}) {
+  let tab = null, rows = [];
+  for (const n in sheets) { const r = table(sheets[n]); if (r.length && NEEDS.every(k => k in r[0])) { tab = n; rows = r; break; } }
+  return rows.map(o => {
+    const id = num(o.NORAD), e = extras[id] || {}, sma = num(o[SMA]), gp = num(o[GPERI]), raw = {};
+    for (const k in o) if (txt(o[k]) !== null) raw[k] = /last maneuver$/i.test(k) ? day(o[k]) : o[k];
     return {
-      id, name: txt(o.Satellite ?? o['Satellite name'] ?? o.Name) || String(id),
-      country: txt(o['Country of Origin'] ?? o.Country),
-      lon: num(o['Current Longitude (deg)']),
-      plan: statusKey(o['plan_label (baseline)'] ?? o.plan_label),
-      rule: txt(o.rule_output), region: txt(o['Orbit Region']),
-      med: num(o['Median SMA (km)']), fin: num(o['Final SMA (km)']),
-      man: num(o.Maneuvers), lastMan: day(o['Last Maneuver']), since: num(o['Days Since Last Maneuver']),
-      raise: num(o['Total Raise (km)']), osc: txt(o.Oscillating),
-      drift: num(o['E-W Drift (km/day)']), ns: txt(o['N-S Control Lost']), ew: txt(o['E-W Control Lost']),
-      inc: num(o['Inc Max (deg)']), loss,
-      lossCensored: !!loss && (loss <= '2000-01-09' || /censored/i.test(notes || '')),
-      lossKind: txt(o['Undisposed Reason']), year: num(o['Launch Year (Est.)']),
-      excluded: txt(o.exclude_reason), notes,
-      outcome: statusKey(o.outcome_label), source: txt(o.label_source),
-      evidence: e ? { type: txt(e['Source type']), says: txt(e['What the source says']), link: txt(e.Link), flag: txt(e.Flag) } : null,
-      split: sp.has(id) ? txt(sp.get(id).split) : null,
-      gcat: g && txt(g['GCAT ID']) ? {
-        id: txt(g['GCAT ID']), name: txt(g['GCAT Name']), launch: txt(g['Launch Date'])?.replace(/\s+/g, ' ') ?? null,
-        cls: txt(g['GCAT Orbit Class']), pe: num(g['Perigee (km)']), ap: num(g['Apogee (km)']),
-        inc: num(g['Inc (deg)']), epoch: txt(g['Orbit Epoch'])?.replace(/\s+/g, ' ') ?? null } : null,
-      design: m ? num(m['Model #']) : null, raw: rawFields(all, id), designNote: m ? [txt(m.Confidence), txt(m.Note)].filter(Boolean).join('. ') : null,
+      id, name: txt(o.Satellite) || String(id), alias: e.alias ?? null, country: e.country ?? null, lon: null,
+      plan: statusKey(o.Label), result: txt(o.Outcome), why: txt(o['Why ambiguous']),
+      fin: sma == null ? null : GEO_SMA + sma, peri: num(o[PERI]),
+      alt: sma == null && gp != null ? GEO_SMA + gp : null, // height it is drawn at when there is no tracking orbit
+      launched: txt(o.Launched), year: num(String(o.Launched ?? '').slice(0, 4)),
+      retired: txt(o['Retired (GCAT)']), retYear: num(o['Retirement year']), period: txt(o['Retired in']),
+      lastMan: day(o['Last maneuver']), manNear: txt(o['Maneuver within 1 year of retirement']), raise: txt(o['Raise seen in data']), life: txt(o['Life type']),
+      ns: txt(o['N-S control lost']), ew: txt(o['E-W control lost']), gcatPeri: gp, agree: txt(o['Agrees with GCAT?']),
+      inc: e.inc ?? null, evidence: e.evidence ?? null, evidenceLabel: e.evidenceLabel ?? null, design: e.design ?? null, raw: { [tab]: raw },
     };
   });
 }
@@ -111,17 +79,16 @@ export function workbookSheets(XLSX, wb) {
 }
 
 // ---- derived values: every one is computed from a spreadsheet field ----
-export const above = s => (s.fin == null ? null : s.fin - GEO_SMA);               // km relative to GEO
+export const above = s => (s.fin == null ? null : s.fin - GEO_SMA);               // average height, km from GEO
+export const radius = s => s.fin ?? s.alt ?? GEO_SMA;                              // orbit radius it is drawn at
 export const meanMotionRad = a => Math.sqrt(MU / (a * a * a));                     // rad/s, two-body
 export const meanMotion = a => meanMotionRad(a) * 86400 / (2 * Math.PI);           // rev/day
-export const gcatEcc = g => (g && g.pe != null && g.ap != null ? (g.ap - g.pe) / (g.ap + g.pe + 2 * R_EARTH) : null);
-export const inZone = s => Math.abs(above(s)) <= ZONE_KM;
 
-// Baseline against independent labels, on the DEVELOPMENT split only.
-// The locked test split is never scored here, so opening the app cannot leak test results.
-export function devAgreement(list) {
-  const d = list.filter(s => s.split === 'dev');
-  const n = (p, o) => d.filter(s => (!p || s.plan === p) && (!o || s.outcome === o)).length;
-  const score = k => ({ hit: n(k, k), said: n(k), real: n(null, k) });
-  return { n: d.length, noncompliant: score('noncompliant'), compliant: score('compliant') };
+// The headline numbers, counted from the list so they always match the data that is loaded.
+export function totals(list) {
+  const n = (k, l = list) => l.filter(s => s.plan === k).length, r = k => list.filter(s => s.plan === 'noncompliant' && s.result === k).length;
+  const clear = l => { const c = n('compliant', l), t = c + n('noncompliant', l); return t ? c / t : null; };
+  const periods = [...new Set(list.map(s => s.period).filter(Boolean))].sort().map(p => { const l = list.filter(s => s.period === p); return { p, share: clear(l) }; });
+  return { all: list.length, compliant: n('compliant'), noncompliant: n('noncompliant'), ambiguous: n('ambiguous'), none: n('unverified'), used: list.length - n('unverified'), low: r('raised too low'), left: r('left in GEO'), below: r('below GEO'),
+    share: clear(list), periods, same: list.filter(s => s.agree === 'yes').length, differ: list.filter(s => s.agree === 'no').length };
 }

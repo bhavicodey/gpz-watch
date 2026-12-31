@@ -44,8 +44,37 @@ const G = {
   'Communications for Alaska': '21392',
   'Business communications': '15235 20872',
 };
+// Satellites in the final 362. Public programme information, not from the spreadsheet.
+const G2 = {
+  'Military communications (Russia)': '25642 22557 22836 26394 26477 28194 32373 34264 36358 37806',
+  'Missile warning (Russia)': '27775 26892 33108 38101',
+  'Missile warning (US)': '18583 20929 32287 21805 24737 23435',
+  'US military communications': '21873 16116 16117 13637 22719 22915 23628 26052 5587 25501 23696 23967 25258',
+  'NATO military communications': '15391',
+  'British military communications': '25134 25639',
+  'Italian military communications': '26694',
+  'Weather satellite': '26382 24834 28451 29640 33463 38049 23581 26871 10953 37344 27525',
+  'Weather and air traffic control': '28622 28937',
+  'Weather and communications': '27714',
+  'Navigation (Beidou)': '30323 34779 26599',
+  'Relay for crewed spacecraft': '32779 37737 38730',
+  'Data relay for NASA spacecraft': '27566',
+  'Data relay between spacecraft': '27516',
+  'Data relay and mobile communications tests': '26863',
+  'Satellite radio for cars': '26724 26761 29520 28626',
+  'Satellite radio for Africa': '25515',
+  'Satellite phone service': '26578 26089',
+  'Phone links for ships and vehicles': '9478 24819 23846 23553 27461',
+  'Mobile communications tests': '29656',
+  'High-speed internet tests': '32500',
+  'NASA communications and weather experiments': '3029',
+  'Laser communications test': '26770',
+  'Education broadcasts': '28417',
+  'Internet access': '32018 28903 27948',
+  'TV broadcasting': '24748 25937 26985 24313 25913 25331 25004 27501 23754 26402 27852 27378 27854 23598 25740 25312 24769 26720 27830 32019 23331 23842 25071 25785 26494 26853 25492 24808 25311 26470 23537 33453 23717 26736 25546 24665 33750 33460 25495',
+};
 const DEFAULT = 'Communications (TV, phone or data links)';
-const by = new Map(Object.entries(G).flatMap(([t, l]) => l.split(' ').map(i => [+i, t])));
+const by = new Map([...Object.entries(G), ...Object.entries(G2)].flatMap(([t, l]) => l.split(' ').map(i => [+i, t])));
 // Secret or disputed missions, each with the source for the wording.
 const GS = 'https://designation-systems.net/dusrm/app3/gssap.html';
 const S = {
@@ -64,6 +93,10 @@ const S = {
   41021: ['Officially communications. Widely reported as military', 'https://spaceflight101.com/?p=3654'], 43920: ['Officially communications. Widely reported as military'],
   49505: ['Officially communications. Widely reported as military'], 53813: ['Officially communications. Widely reported as military'],
   62006: ['Communications. Few details were made public', 'https://www.nextspaceflight.com/launches/details/7678/'],
+  15543: ['Classified. Widely reported as signals intelligence'], 23223: ['Classified. Widely reported as signals intelligence'], 23855: ['Classified. Widely reported as signals intelligence'],
+  20963: ['Classified US military satellite'], 37377: ['Classified. Widely reported as a data relay'],
+  40258: ['Officially a data relay. Widely reported to inspect other satellites'],
+  28082: ['Officially communications. Widely reported as military'], 29398: ['Officially communications. Widely reported as military'], 37234: ['Officially communications. Widely reported as military'], 37804: ['Officially communications. Widely reported as military'], 41103: ['Officially communications. Widely reported as military'],
 };
 const KNOWN = new Set();
 export const setKnown = ids => ids.forEach(i => KNOWN.add(i));

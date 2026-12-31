@@ -27,7 +27,7 @@
   <input id="q" type="search" placeholder="Name, NORAD ID, country or status" aria-label="Search satellites" autocomplete="off">
   <details id="fMore"><summary>Filters</summary><div class="fl">
     <label><span>Country</span><select id="fCountry"></select></label><label><span>Type</span><select id="fType"></select></label>
-    <label><span>Launched from</span><select id="fY0"></select></label><label><span>to</span><select id="fY1"></select></label>
+    <label><span>Retired from</span><select id="fY0"></select></label><label><span>to</span><select id="fY1"></select></label>
   </div></details>
   <div class="cnt"><span id="count"></span><button type="button" id="bAll">Show all</button></div>
   <ul id="list"></ul>
@@ -45,8 +45,8 @@
 </section>
 
 <section id="section" hidden aria-label="Zone cross-section">
-  <div class="sh"><button type="button" id="bBack">Close chart</button><h2>Where they ended up, at true scale</h2><p>Each mark is one satellite: its final height against the highest tilt its orbit has reached. The violet box is the protected zone. Click a mark to open it.</p></div>
-  <svg id="profile" role="img" aria-label="Scatter plot of every satellite by height above GEO and highest inclination on record"></svg>
+  <div class="sh"><button type="button" id="bBack">Close chart</button><h2>Where they ended up, at true scale</h2><p>Each mark is one satellite: the lowest point of its final orbit against the year it retired. The violet band is the protected zone. Right of the cyan line is a graveyard orbit. Click a mark to open it.</p></div>
+  <svg id="profile" role="img" aria-label="Scatter plot of every satellite by lowest point of its final orbit and retirement year"></svg>
 </section>
 
 <div id="info" class="pop" hidden role="status"></div>
@@ -65,8 +65,8 @@
   <h2 id="hL">Load data</h2>
   <p>Files are read in this browser and are not uploaded. Loaded data lasts until the page is reloaded; spacecraft models you add are kept on this device.</p>
   <div id="drop"><label class="btn" for="file">Choose a file</label><input id="file" type="file" accept=".xlsx,.xls,.csv,.txt,.tle,.3le,.json"><span>or drop one here</span></div>
-  <dl><dt>Satellite spreadsheet (.xlsx or .csv)</dt><dd>Same column names as the “Satellite Data” sheet. Rows are matched on NORAD ID: new ones are added, existing ones are replaced.</dd>
-  <dt>Orbital elements (TLE text, or CelesTrak CSV or JSON)</dt><dd>Matching satellites move to their real computed position, and their placeholders disappear. CelesTrak’s “GEO Protected Zone Plus” file covers most of this fleet: <a href="https://celestrak.org/NORAD/elements/gp.php?SPECIAL=gpz-plus&amp;FORMAT=csv">open it</a>, save it, then load it here.</dd></dl>
+  <dl><dt>Satellite spreadsheet (.xlsx or .csv)</dt><dd>Same column names as the “Final Data (362)” sheet. Rows are matched on NORAD ID: new ones are added, existing ones are replaced.</dd>
+  <dt>Orbital elements (TLE text, or CelesTrak CSV or JSON)</dt><dd>Matching satellites move to their real computed position, and their placeholders disappear. CelesTrak’s “GEO Protected Zone Plus” file covers objects near GEO: <a href="https://celestrak.org/NORAD/elements/gp.php?SPECIAL=gpz-plus&amp;FORMAT=csv">open it</a>, save it, then load it here.</dd></dl>
   <label class="f"><span>Or paste elements</span><textarea id="paste" rows="4" spellcheck="false"></textarea></label>
   <button type="button" id="bPaste" class="go">Use pasted elements</button>
   <p id="loadMsg" role="status"></p>

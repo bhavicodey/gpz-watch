@@ -1,0 +1,2222 @@
+{
+"3029": {
+"country": "United States",
+"design": 2
+},
+"15391": {
+"country": "NATO",
+"design": 2
+},
+"15642": {
+"country": "Canada",
+"design": 2,
+"inc": 15.0906,
+"alias": "NAHUEL I1 (ANIK C1)"
+},
+"15873": {
+"country": "Luxembourg (Intelsat)",
+"design": 10,
+"inc": 15.2243,
+"evidence": {
+"type": "Secondary",
+"says": "Infobox lists disposal as graveyard orbit, with no date or altitude.",
+"link": "https://en.wikipedia.org/wiki/Intelsat_VA_F-11",
+"flag": "Conflict: sheet Final SMA is only ~55 km above GEO. Needs an altitude source."
+},
+"evidenceLabel": "unverified"
+},
+"19121": {
+"country": "Luxembourg (Intelsat)",
+"design": 10,
+"inc": 15.4177,
+"alias": "NSS 513 (INTELSAT 513)"
+},
+"20193": {
+"country": "Sweden",
+"design": 1,
+"inc": 14.7929,
+"evidence": {
+"type": "Primary",
+"says": "ESA paper lists Sirius 1 (1989-067A, ex Marcopolo 1) retired 2003 at 285 x 330 km above GEO.",
+"link": "https://conference.sdo.esoc.esa.int/proceedings/sdc4/paper/16/SDC4-paper16.pdf",
+"flag": "Added 2026-11-23. Sheet Final SMA (+307 km) matches."
+},
+"evidenceLabel": "compliant",
+"alias": "SIRIUS W (MARCOPOLO 1)"
+},
+"20558": {
+"country": "Hong Kong, China",
+"design": 2,
+"inc": 14.9028,
+"evidence": {
+"type": "Primary",
+"says": "ESA paper lists Asiasat 1 (1990-030A) retired 2003 at 279 x 303 km above GEO.",
+"link": "https://conference.sdo.esoc.esa.int/proceedings/sdc4/paper/16/SDC4-paper16.pdf",
+"flag": "Added 2026-11-23. Sheet Final SMA (+291 km) matches."
+},
+"evidenceLabel": "compliant"
+},
+"20762": {
+"country": "Norway",
+"design": 1,
+"inc": 14.4838,
+"evidence": {
+"type": "Primary",
+"says": "ESA paper lists Thor I (1990-074A, ex Marcopolo 2) retired 2003 at 284 x 317 km above GEO.",
+"link": "https://conference.sdo.esoc.esa.int/proceedings/sdc4/paper/16/SDC4-paper16.pdf",
+"flag": "Added 2026-11-23. Sheet Final SMA (+302 km) matches."
+},
+"evidenceLabel": "compliant",
+"alias": "THOR 1 (MARCOPOLO 2)"
+},
+"20873": {
+"country": "United States",
+"design": 2,
+"inc": 13.9131
+},
+"21803": {
+"country": "France (Eutelsat)",
+"design": 12,
+"inc": 14.7492,
+"evidence": {
+"type": "Primary",
+"says": "ESA paper lists Eutelsat II F-3 (1991-083A) at 270 x 287 km above GEO (orbit of Dec 2004; retirement year given as 2005).",
+"link": "https://conference.sdo.esoc.esa.int/proceedings/sdc4/paper/16/SDC4-paper16.pdf",
+"flag": "Added 2026-11-23. Sheet Final SMA (+277 km) matches."
+},
+"evidenceLabel": "compliant",
+"alias": "EUTE 2-F3"
+},
+"22028": {
+"country": "France (Eutelsat)",
+"design": 12,
+"inc": 14.6633,
+"alias": "EUTE 2-F4"
+},
+"22116": {
+"country": "Spain (Hispasat)",
+"design": 18,
+"inc": 14.0779,
+"evidence": {
+"type": "Primary",
+"says": "ESA paper lists Hispasat 1A (1992-060A) retired 2003 at 249 x 291 km above GEO and says it fulfils the IADC guideline.",
+"link": "https://conference.sdo.esoc.esa.int/proceedings/sdc4/paper/16/SDC4-paper16.pdf",
+"flag": "Added 2026-11-23. Sheet Final SMA (+271 km) matches."
+},
+"evidenceLabel": "compliant"
+},
+"22175": {
+"country": "Greece / Germany",
+"design": 1,
+"inc": 14.1538,
+"alias": "HELLAS-SAT 1 (DFS 3)"
+},
+"22245": {
+"country": "Russia",
+"design": 5,
+"inc": 15.0244,
+"alias": "GORIZONT 27"
+},
+"23670": {
+"country": "United States",
+"design": 8
+},
+"23717": {
+"country": "Russia",
+"design": 5
+},
+"23731": {
+"country": "India",
+"design": 14
+},
+"27775": {
+"country": "Russia",
+"design": 5
+},
+"16274": {
+"country": "Mexico",
+"design": 2,
+"inc": 14.7579,
+"evidence": {
+"type": "Primary",
+"says": "ESA papers list Morelos 2 (1985-109B) retired 2004, reorbited too low: 181 x 220 km above GEO.",
+"link": "https://conference.sdo.esoc.esa.int/proceedings/sdc4/paper/16/SDC4-paper16.pdf",
+"flag": "Added 2026-11-23. Also in Jehn et al. 2005 (SDC4 paper 71). Sheet Final SMA (+199 km) matches."
+},
+"evidenceLabel": "noncompliant",
+"alias": "MORELOS 2"
+},
+"16650": {
+"country": "Brazil",
+"design": 2,
+"inc": 15.0529,
+"evidence": {
+"type": "Primary",
+"says": "Brasilsat-A2 (launched 28 Mar 1986) reported in a disposal orbit with perigee 200 km above GEO, below the 235 km IADC minimum.",
+"link": "https://www.unoosa.org/documents/pdf/ser498E.pdf",
+"flag": "Matched to Brasilsat-A2 by name and launch date."
+},
+"evidenceLabel": "noncompliant",
+"alias": "BRAZILSAT 2"
+},
+"19688": {
+"country": "Luxembourg (SES)",
+"design": 11,
+"inc": 14.7058,
+"evidence": {
+"type": "Secondary",
+"says": "Astra 1A was moved into a graveyard orbit in December 2004 after service at 5.2 deg E.",
+"link": "https://en.wikipedia.org/wiki/Astra_1A",
+"flag": "No altitude given; sheet Final SMA is 552 km above GEO."
+},
+"evidenceLabel": "compliant"
+},
+"20777": {
+"country": "France (Eutelsat)",
+"design": 12,
+"inc": 14.8808,
+"evidence": {
+"type": "Primary",
+"says": "ESA paper lists Eutelsat II-F1 (1990-079B) retired 2003 at 236 x 288 km above GEO and says it fulfils the IADC guideline.",
+"link": "https://conference.sdo.esoc.esa.int/proceedings/sdc4/paper/16/SDC4-paper16.pdf",
+"flag": "Added 2026-11-23. Perigee 236 km is only just above the 235 km line. Sheet Final SMA (+261 km) matches."
+},
+"evidenceLabel": "compliant",
+"alias": "EUTE 2-F1"
+},
+"20946": {
+"country": "United States",
+"design": 8,
+"inc": 14.1624,
+"evidence": {
+"type": "Primary",
+"says": "ESA paper lists GSTAR 4 (1990-100B) among 2004 retirements reorbited in compliance with IADC; no altitude given.",
+"link": "https://conference.sdo.esoc.esa.int/proceedings/sdc4/paper/71/SDC4-paper71.pdf",
+"flag": "Added 2026-11-23. No altitude in source; sheet Final SMA is +320 km."
+},
+"evidenceLabel": "compliant"
+},
+"21873": {
+"country": "United States",
+"design": 9
+},
+"21894": {
+"country": "Saudi Arabia (Arabsat)",
+"design": 1,
+"inc": 14.2263,
+"evidence": {
+"type": "Secondary",
+"says": "Retired Oct 2004 and placed in a graveyard orbit.",
+"link": "https://en.wikipedia.org/wiki/INSAT-2DT",
+"flag": null
+},
+"evidenceLabel": "compliant",
+"alias": "INSAT 2R (ARABSAT 1C)"
+},
+"21939": {
+"country": "France",
+"design": 12,
+"inc": 14.4863,
+"evidence": {
+"type": "Primary",
+"says": "ESA papers list Telecom 2B (1992-021A) retired 2004, reorbited too low: 194 x 224 km above GEO.",
+"link": "https://conference.sdo.esoc.esa.int/proceedings/sdc4/paper/16/SDC4-paper16.pdf",
+"flag": "Added 2026-11-23. Also in Jehn et al. 2005. Sheet Final SMA (+215 km) matches."
+},
+"evidenceLabel": "noncompliant"
+},
+"22724": {
+"country": "India",
+"design": 14,
+"inc": 14.3986,
+"evidence": {
+"type": "Primary",
+"says": "ESA papers list Insat IIB (1993-048B) retired 2004, reorbited too low: 9 x 161 km above GEO.",
+"link": "https://conference.sdo.esoc.esa.int/proceedings/sdc4/paper/16/SDC4-paper16.pdf",
+"flag": "Added 2026-11-23. Also in Jehn et al. 2005. Sheet Final SMA (+86 km) matches."
+},
+"evidenceLabel": "noncompliant"
+},
+"23051": {
+"country": "United States",
+"design": 4,
+"inc": 14.2854,
+"evidence": {
+"type": "Secondary",
+"says": "Retired 4 May 2004; listed as in graveyard orbit.",
+"link": "https://en.wikipedia.org/wiki/List_of_GOES_satellites",
+"flag": null
+},
+"evidenceLabel": "compliant"
+},
+"24798": {
+"country": "China",
+"design": 13
+},
+"24891": {
+"country": "Luxembourg (Intelsat)",
+"design": 10
+},
+"25086": {
+"country": "United States",
+"design": 8
+},
+"15235": {
+"country": "United States",
+"design": 2,
+"inc": 15.2755,
+"alias": "SBS 4"
+},
+"18583": {
+"country": "United States",
+"design": 2
+},
+"20203": {
+"country": "United States",
+"design": 9,
+"inc": 14.6538,
+"alias": "USA 44"
+},
+"20401": {
+"country": "United Kingdom",
+"design": 17,
+"inc": 13.3809
+},
+"20570": {
+"country": "Indonesia",
+"design": 2,
+"inc": 14.6936,
+"alias": "NEWSAT-1 (PALAPA B2R)"
+},
+"20929": {
+"country": "United States",
+"design": 2
+},
+"20945": {
+"country": "United States",
+"design": 8,
+"inc": 13.2962
+},
+"20963": {
+"country": "United States",
+"design": 9
+},
+"21726": {
+"country": "Canada",
+"design": 19,
+"inc": 13.9827,
+"evidence": {
+"type": "Secondary",
+"says": "Table gives retirement 18 Jan 2005; page says only that some Anik satellites went to a graveyard orbit.",
+"link": "https://en.wikipedia.org/wiki/Anik_(satellite)",
+"flag": "No per-satellite disposal statement. Sheet Final SMA is 311 km above GEO."
+},
+"evidenceLabel": "unverified"
+},
+"21813": {
+"country": "France",
+"design": 12,
+"inc": 14.522
+},
+"21906": {
+"country": "United States",
+"design": 2,
+"inc": 13.2983
+},
+"21964": {
+"country": "Indonesia",
+"design": 2,
+"inc": 13.0693
+},
+"23132": {
+"country": "United States",
+"design": 9,
+"inc": 12.2918,
+"alias": "UFO 3 (USA 104)"
+},
+"23200": {
+"country": "Turkey",
+"design": 12,
+"inc": 13.5388
+},
+"23948": {
+"country": "Saudi Arabia (Arabsat)",
+"design": 1
+},
+"25110": {
+"country": "Luxembourg (Intelsat)",
+"design": 10
+},
+"25642": {
+"country": "Russia",
+"design": 5
+},
+"28218": {
+"country": "Japan",
+"design": 16
+},
+"20667": {
+"country": "Luxembourg (Intelsat)",
+"design": 3,
+"inc": 14.5048,
+"evidence": {
+"type": "Secondary",
+"says": "CNES/ESA data: Intelsat 604 among the 2006 retirements correctly re-orbited.",
+"link": "https://spacenews.com/?p=10179",
+"flag": "Added 2026-11-23. No altitude in source; sheet Final SMA is +524 km."
+},
+"evidenceLabel": "compliant"
+},
+"21139": {
+"country": "Luxembourg (SES)",
+"design": 11,
+"inc": 13.1584,
+"evidence": {
+"type": "Secondary",
+"says": "Infobox lists disposal as graveyard orbit. SES confirmed on 16 Jun 2006 that Astra 1B would be decommissioned; the Astra list says retired in graveyard orbit.",
+"link": "https://en.wikipedia.org/wiki/Astra_1B",
+"flag": "No altitude given; sheet Final SMA is 502 km above GEO."
+},
+"evidenceLabel": "compliant"
+},
+"21227": {
+"country": "United States",
+"design": 8,
+"inc": 13.6113,
+"evidence": {
+"type": "Secondary",
+"says": "CNES/ESA data: Spacenet 4 among the 2006 retirements reorbited too low for IADC guidelines.",
+"link": "https://spacenews.com/?p=10179",
+"flag": "Added 2026-11-23. No altitude in source; sheet Final SMA is +200 km, consistent."
+},
+"evidenceLabel": "noncompliant",
+"alias": "SPACENET 4 (ASC 2)"
+},
+"21814": {
+"country": "United Kingdom (Inmarsat)",
+"design": 17,
+"inc": 13.9872,
+"evidence": {
+"type": "Secondary",
+"says": "Inmarsat-2 F3 was safely decommissioned after more than 15 years; no disposal orbit or altitude given.",
+"link": "https://satnews.com/2013/05/01/astrium-a-remarkable-retirement-satellite/",
+"flag": "Sheet Final SMA is 1,224 km above GEO. Needs a source that states the disposal orbit."
+},
+"evidenceLabel": "unverified",
+"alias": "INMARSAT 2-F3"
+},
+"21922": {
+"country": "Russia",
+"design": 5,
+"inc": 15.0536,
+"evidence": {
+"type": "Secondary",
+"says": "SpaceNews (Jan 2008, CNES/ESA data): Gorizont 25 re-orbited in 2007 to an orbit too low for IADC guidelines. Current TLE perigee is only ~19 km above GEO (n2yo).",
+"link": "https://spacenews.com/disposal-practices-improve-vary-among-countries/",
+"flag": null
+},
+"evidenceLabel": "noncompliant",
+"alias": "GORIZONT 25"
+},
+"22557": {
+"country": "Russia",
+"design": 5
+},
+"22723": {
+"country": "Spain (Hispasat)",
+"design": 18
+},
+"22836": {
+"country": "Russia",
+"design": 5
+},
+"23016": {
+"country": "United States",
+"design": 2,
+"inc": 12.7147,
+"evidence": {
+"type": "Secondary",
+"says": "CNES/ESA data: \"Galaxy 1R-A\" among the 2006 retirements correctly re-orbited.",
+"link": "https://spacenews.com/?p=10179",
+"flag": "Added 2026-11-23. Source name is Galaxy 1R-A; matched to the 1994 Galaxy 1R (retired 2006). Sheet Final SMA +298 km."
+},
+"evidenceLabel": "compliant"
+},
+"23639": {
+"country": "South Korea",
+"design": 1
+},
+"23651": {
+"country": "Japan",
+"design": 16
+},
+"23741": {
+"country": "United States",
+"design": 8,
+"inc": 13.1272,
+"evidence": {
+"type": "Secondary",
+"says": "SpaceNews (Jan 2008, CNES/ESA data): Galaxy 3R, retired 2006 after a catastrophic failure, was abandoned in the geostationary arc.",
+"link": "https://spacenews.com/disposal-practices-improve-vary-among-countries/",
+"flag": null
+},
+"evidenceLabel": "noncompliant",
+"alias": "GALAXY 3R"
+},
+"23775": {
+"country": "Russia",
+"design": 5
+},
+"24748": {
+"country": "United States",
+"design": 8
+},
+"24768": {
+"country": "Thailand",
+"design": 12,
+"inc": 12.7862,
+"evidence": {
+"type": "Secondary",
+"says": "SpaceNews (Jan 2008, CNES/ESA data): Thaicom 3 re-orbited in 2007 to an orbit too low to meet IADC guidelines.",
+"link": "https://www.n2yo.com/satellite/?s=24768",
+"flag": "Resolved 2026-11-23. CNES/ESA (SpaceNews 2008) say the 2006 reorbit was too low. Latest TLE (eccentricity 0.0084) puts perigee ~75 km above GEO, apogee ~789 km. Final SMA +432 km is the average. Non-Compliant confirmed."
+},
+"evidenceLabel": "noncompliant"
+},
+"25501": {
+"country": "United States",
+"design": 9
+},
+"26382": {
+"country": "China",
+"design": 2
+},
+"28234": {
+"country": "Russia",
+"design": 15
+},
+"16116": {
+"country": "United States",
+"design": 9
+},
+"16117": {
+"country": "United States",
+"design": 9
+},
+"21047": {
+"country": "NATO",
+"design": 2,
+"inc": 13.2895,
+"evidence": {
+"type": "Secondary",
+"says": "CNES/ESA DISCOS data: NATO 4A among the 11 satellites correctly disposed of in 2007.",
+"link": "https://spacenews.com/?p=10179",
+"flag": "Added 2026-11-23. No altitude in source; sheet Final SMA is +568 km."
+},
+"evidenceLabel": "compliant",
+"alias": "NATO 4A"
+},
+"21140": {
+"country": "Europe (EUMETSAT, Germany)",
+"design": 2,
+"inc": 15.2734,
+"evidence": {
+"type": "Secondary",
+"says": "Meteosat-5 was retired to the graveyard orbit in 2007 (EUMETSAT, quoted in the article; the EUMETSAT paper also lists Meteosat-5 in 2007).",
+"link": "https://www.designworldonline.com/where-old-satellites-go-to-die/",
+"flag": "No altitude given; sheet Final SMA is 519 km above GEO."
+},
+"evidenceLabel": "compliant",
+"alias": "METEOSAT 5 (MOP 2)"
+},
+"22041": {
+"country": "Russia",
+"design": 5,
+"inc": 15.0978,
+"evidence": {
+"type": "Secondary",
+"says": "CNES/ESA data: Gorizont 26, retired 2007, was placed in a graveyard orbit whose perigee is too low to meet IADC guidelines.",
+"link": "https://spacenews.com/disposal-practices-improve-vary-among-countries/",
+"flag": "Resolved 2026-11-23. Latest TLE (n2yo, eccentricity 0.0037) puts perigee ~136 km above GEO, apogee ~448 km; Final SMA +292 km is the average. Non-Compliant confirmed."
+},
+"evidenceLabel": "noncompliant",
+"alias": "GORIZONT 26"
+},
+"22096": {
+"country": "United States",
+"design": 8,
+"inc": 13.5878,
+"evidence": {
+"type": "Secondary",
+"says": "CNES/ESA DISCOS data: Satcom C4 among the 11 satellites correctly disposed of in 2007.",
+"link": "https://spacenews.com/?p=10179",
+"flag": "Added 2026-11-23. No altitude in source; sheet Final SMA is +356 km."
+},
+"evidenceLabel": "compliant"
+},
+"23192": {
+"country": "United States",
+"design": 8,
+"inc": 12.6732,
+"evidence": {
+"type": "Secondary",
+"says": "CNES/ESA DISCOS data: DirecTV-2 among the 11 satellites correctly disposed of in 2007.",
+"link": "https://spacenews.com/?p=10179",
+"flag": "Added 2026-11-23. No altitude in source; sheet Final SMA is +467 km."
+},
+"evidenceLabel": "compliant",
+"alias": "DIRECTV 2 (DBS 2)"
+},
+"23537": {
+"country": "France (Eutelsat)",
+"design": 12
+},
+"23581": {
+"country": "United States",
+"design": 4
+},
+"23649": {
+"country": "Japan",
+"design": 16
+},
+"23781": {
+"country": "Japan",
+"design": 16
+},
+"24834": {
+"country": "China",
+"design": 2
+},
+"25312": {
+"country": "Japan",
+"design": 2
+},
+"26578": {
+"country": "United Arab Emirates",
+"design": 6
+},
+"9478": {
+"country": "United States",
+"design": 2
+},
+"13637": {
+"country": "United States",
+"design": 9
+},
+"22087": {
+"country": "Australia",
+"design": 8,
+"inc": 12.7177,
+"evidence": {
+"type": "Secondary",
+"says": "Optus B1 was moved to a junk (disposal) orbit in May 2008.",
+"link": "https://en.wikipedia.org/wiki/Optus_(satellite)",
+"flag": "No altitude given; sheet Final SMA is 303 km above GEO. Page says \"junk orbit\" rather than \"graveyard orbit\"."
+},
+"evidenceLabel": "compliant",
+"alias": "OPTUS B1 (AUSSAT B1)"
+},
+"22253": {
+"country": "Japan",
+"design": 16,
+"inc": 12.3707,
+"evidence": {
+"type": "Primary",
+"says": "ESA list of 2008 retirements: Superbird A1 (1992-084A) re-orbited per IADC to 290 x 365 km above GEO.",
+"link": "https://www.unoosa.org/pdf/pres/stsc2009/tech-40.pdf",
+"flag": "Added 2026-11-23. Sheet Final SMA (+328 km) matches."
+},
+"evidenceLabel": "compliant"
+},
+"22719": {
+"country": "United States",
+"design": 9
+},
+"23413": {
+"country": "United States",
+"design": 8
+},
+"24313": {
+"country": "United States",
+"design": 8
+},
+"25134": {
+"country": "United Kingdom",
+"design": 17
+},
+"25585": {
+"country": "Luxembourg (Intelsat)",
+"design": 10
+},
+"26056": {
+"country": "United States",
+"design": 8,
+"inc": 11.906,
+"evidence": {
+"type": "Primary",
+"says": "Jehn et al., ESA SP-672 (2009): Galaxy 10R, retired 2008, disposed with insufficient clearance, 170 x 190 km above GEO.",
+"link": "https://ui.adsabs.harvard.edu/abs/2009ESASP.672E..49J/abstract",
+"flag": null
+},
+"evidenceLabel": "noncompliant"
+},
+"26372": {
+"country": "Russia",
+"design": 5
+},
+"32287": {
+"country": "United States",
+"design": 2
+},
+"13969": {
+"country": "United States",
+"design": 7,
+"inc": 13.9755,
+"evidence": {
+"type": "Primary",
+"says": "NASA engineers raised TDRS-1 out of GEO on 27 Jun 2010 to about 350 km above GEO, following NASA-STD-8719.14.",
+"link": "https://ntrs.nasa.gov/api/citations/20110013456/downloads/20110013456.pdf",
+"flag": "Source gives ~350 km; sheet Final SMA is 434 km above GEO. Both clear the 235 km minimum. Classifier control-loss date (2000-01-09) is a censored placeholder."
+},
+"evidenceLabel": "compliant"
+},
+"20872": {
+"country": "United States",
+"design": 2,
+"inc": 12.3848,
+"evidence": {
+"type": "Primary",
+"says": "NASA list of US GEO disposals in 2009: SBS 6 (1990-091A), 335-395 km above GEO, compliant.",
+"link": "https://www.unoosa.org/pdf/pres/stsc2010/tech-15.pdf",
+"flag": "Added 2026-11-23. Sheet Final SMA (+362 km) matches."
+},
+"evidenceLabel": "compliant"
+},
+"21653": {
+"country": "Luxembourg (Intelsat)",
+"design": 3,
+"inc": 13.3985,
+"evidence": {
+"type": "Primary",
+"says": "NASA list of US GEO disposals in 2009: Intelsat 605 (1991-055A), 250-290 km above GEO, compliant.",
+"link": "https://www.unoosa.org/pdf/pres/stsc2010/tech-15.pdf",
+"flag": "Added 2026-11-23. Sheet Final SMA (+268 km) matches."
+},
+"evidenceLabel": "compliant"
+},
+"22880": {
+"country": "Russia",
+"design": 5,
+"inc": 14.9411,
+"evidence": {
+"type": "Primary",
+"says": "Jehn et al., ESA SP-672 (2009): Gorizont 28 (1993-069A), retired 2008, disposed with insufficient clearance, 43 x 310 km above GEO.",
+"link": "https://ui.adsabs.harvard.edu/abs/2009ESASP.672E..49J/abstract",
+"flag": "Perigee 43 km is below the 235 km IADC minimum."
+},
+"evidenceLabel": "noncompliant",
+"alias": "GORIZONT 28"
+},
+"22930": {
+"country": "United States",
+"design": 8,
+"inc": 11.8309,
+"evidence": {
+"type": "Primary",
+"says": "NASA list of US GEO disposals in 2009: DirecTV 1 (1993-078A), 340-390 km above GEO, compliant.",
+"link": "https://www.unoosa.org/pdf/pres/stsc2010/tech-15.pdf",
+"flag": "Added 2026-11-23. Sheet Final SMA (+364 km) matches."
+},
+"evidenceLabel": "compliant",
+"alias": "DIRECTV 1 (DBS 1)"
+},
+"23598": {
+"country": "Canada",
+"design": 19
+},
+"23730": {
+"country": "France",
+"design": 12
+},
+"24786": {
+"country": "United States",
+"design": 4,
+"inc": 12.9272,
+"evidence": {
+"type": "Secondary",
+"says": "Retired 1 Dec 2009; listed as in graveyard orbit.",
+"link": "https://en.wikipedia.org/wiki/List_of_GOES_satellites",
+"flag": null
+},
+"evidenceLabel": "compliant"
+},
+"25049": {
+"country": "Sweden",
+"design": 1,
+"inc": 11.7234,
+"evidence": {
+"type": null,
+"says": "No independent source found for Sirius 2.",
+"link": null,
+"flag": null
+},
+"evidenceLabel": "unverified",
+"alias": "SIRIUS 2 (GE-1E)"
+},
+"25638": {
+"country": "Saudi Arabia (Arabsat)",
+"design": 1
+},
+"25913": {
+"country": "United States",
+"design": 8
+},
+"26298": {
+"country": "United States",
+"design": 8
+},
+"26378": {
+"country": "Russia",
+"design": 5
+},
+"26394": {
+"country": "Russia",
+"design": 5
+},
+"26477": {
+"country": "Russia",
+"design": 5
+},
+"26736": {
+"country": "Russia",
+"design": 5
+},
+"26892": {
+"country": "Russia",
+"design": 5
+},
+"29230": {
+"country": "Kazakhstan",
+"design": 15
+},
+"30323": {
+"country": "China",
+"design": 13
+},
+"12309": {
+"country": "Tonga (formerly US Comstar 4)",
+"design": 2
+},
+"15543": {
+"country": "United States",
+"design": 9
+},
+"22117": {
+"country": "United States",
+"design": 8
+},
+"22931": {
+"country": "Thailand",
+"design": 2,
+"inc": 11.6263,
+"evidence": {
+"type": "Primary",
+"says": "ESA list of 2010 GEO disposals: Thaicom 1 (1993-078B) compliant, 302 x 317 km above GEO.",
+"link": "https://www.unoosa.org/pdf/pres/stsc2011/tech-40.pdf",
+"flag": "Added 2026-11-23. Sheet Final SMA (+308 km) matches."
+},
+"evidenceLabel": "compliant"
+},
+"23199": {
+"country": "Brazil",
+"design": 2,
+"inc": 12.4657,
+"evidence": {
+"type": "Primary",
+"says": "ESA list of 2010 GEO disposals: Brazilsat B1 (1994-049A) compliant, 282 x 298 km above GEO.",
+"link": "https://www.unoosa.org/pdf/pres/stsc2011/tech-40.pdf",
+"flag": "Added 2026-11-23. Sheet Final SMA (+289 km) matches."
+},
+"evidenceLabel": "compliant",
+"alias": "BRAZILSAT B1"
+},
+"23636": {
+"country": "Luxembourg (Intelsat)",
+"design": 10
+},
+"23877": {
+"country": "United States",
+"design": 8,
+"inc": 11.8024,
+"evidence": {
+"type": "Primary",
+"says": "ESA list of 2010 GEO disposals: Galaxy 9 (1996-033A) reorbited too low, 178 x 242 km above GEO.",
+"link": "https://www.unoosa.org/pdf/pres/stsc2011/tech-40.pdf",
+"flag": "Verified 2026-11-23. Sheet Final SMA (+208 km) matches; median SMA puts it just outside the zone, but the perigee is inside it."
+},
+"evidenceLabel": "noncompliant"
+},
+"23949": {
+"country": "Turkey",
+"design": 12,
+"inc": 11.8002,
+"evidence": {
+"type": "Primary",
+"says": "ESA list of 2010 GEO disposals: \"Turksat 3\" (1996-040B) left in libration around L1 at 75E, inside the GEO protected region.",
+"link": "https://www.unoosa.org/pdf/pres/stsc2011/tech-40.pdf",
+"flag": "Verified 2026-11-23. ESA names it Turksat 3; matched by COSPAR 1996-040B (Turksat 1C)."
+},
+"evidenceLabel": "noncompliant"
+},
+"24714": {
+"country": "Argentina",
+"design": 12
+},
+"24769": {
+"country": "Japan",
+"design": 2
+},
+"24846": {
+"country": "Luxembourg (Intelsat)",
+"design": 10
+},
+"25491": {
+"country": "France (Eutelsat)",
+"design": 12
+},
+"25897": {
+"country": "Russia",
+"design": 5,
+"inc": 13.557,
+"evidence": {
+"type": "Primary",
+"says": "ESA list of 2010 GEO disposals: Yamal-100 No.2 (1999-047B) reorbited too low, 71 x 95 km above GEO.",
+"link": "https://www.unoosa.org/pdf/pres/stsc2011/tech-40.pdf",
+"flag": "Verified 2026-11-23. Matched by COSPAR 1999-047B; sheet Final SMA (+85 km) matches."
+},
+"evidenceLabel": "noncompliant",
+"alias": "YAMAL 102"
+},
+"28194": {
+"country": "Russia",
+"design": 5
+},
+"32387": {
+"country": "Africa (RASCOM)",
+"design": 12
+},
+"33108": {
+"country": "Russia",
+"design": 5
+},
+"34779": {
+"country": "China",
+"design": 13
+},
+"19883": {
+"country": "United States",
+"design": 7,
+"inc": 13.0627,
+"evidence": {
+"type": "Secondary",
+"says": "TDRS-4 was raised to a graveyard orbit about 350 km above the GEO belt; NASA reported in May 2012 that the maneuver was complete and the satellite retired.",
+"link": "https://en.wikipedia.org/wiki/TDRS-4",
+"flag": "Source gives ~350 km; sheet Final SMA is 510 km above GEO. Classifier control-loss date (2000-01-02) is a censored placeholder."
+},
+"evidenceLabel": "compliant"
+},
+"20066": {
+"country": "United States",
+"design": 2,
+"inc": 14.6378,
+"evidence": {
+"type": "Primary",
+"says": "ESA lists USA 39 (DSP F14, 1989-046A) among 2011 IADC-compliant reorbits: 400 x 425 km above GEO.",
+"link": "https://astronomer.ru/data/0128/COGO14.pdf",
+"flag": "Added 2026-11-23 (ESA technical note, mirror link). Sheet Final SMA (+413 km) matches. GCAT name DSP F14."
+},
+"evidenceLabel": "compliant",
+"alias": "USA 39"
+},
+"21765": {
+"country": "Luxembourg (Intelsat)",
+"design": 3,
+"inc": 13.2211,
+"evidence": {
+"type": "Secondary",
+"says": "Retired to a graveyard orbit in Oct 2011; no altitude given.",
+"link": "https://en.wikipedia.org/wiki/Intelsat_601",
+"flag": "Conflict: sheet Final SMA is ~193 km above GEO (<235 km). Needs an altitude source."
+},
+"evidenceLabel": "unverified"
+},
+"22912": {
+"country": "Europe (EUMETSAT, Germany)",
+"design": 2,
+"inc": 14.4419,
+"evidence": {
+"type": "Primary",
+"says": "Meteosat-6 was moved on 15 Apr 2011 to a graveyard orbit about 380 km above the geostationary belt and passivated.",
+"link": "https://spacenews.com/?p=888",
+"flag": "Source gives ~380 km; sheet Final SMA is 365 km above GEO. Classifier control-loss date (2000-06-29) is much earlier than the 2011 retirement."
+},
+"evidenceLabel": "compliant"
+},
+"23175": {
+"country": "Luxembourg (Intelsat)",
+"design": 10,
+"inc": 11.9321,
+"evidence": {
+"type": "Primary",
+"says": "NASA list of US GEO disposals in 2011: Intelsat 2 (1994-040A), 265-355 km above GEO, compliant. ESA Issue 14 gives 274 x 337 km.",
+"link": "https://www.unoosa.org/pdf/pres/stsc2012/tech-26E.pdf",
+"flag": "Added 2026-11-23. Sheet Final SMA (+306 km) matches."
+},
+"evidenceLabel": "compliant",
+"alias": "INTELSAT 2 (PAS 2)"
+},
+"23176": {
+"country": "Japan",
+"design": 16,
+"inc": 13.1855
+},
+"23528": {
+"country": "Luxembourg (Intelsat)",
+"design": 10
+},
+"23764": {
+"country": "Luxembourg (Intelsat)",
+"design": 10,
+"inc": 11.4496,
+"evidence": {
+"type": "Secondary",
+"says": "Removed from GEO Aug 2011 and placed in a graveyard orbit.",
+"link": "https://en.wikipedia.org/wiki/Intelsat_3R",
+"flag": null
+},
+"evidenceLabel": "compliant",
+"alias": "INTELSAT 3R (PAS 3R)"
+},
+"24931": {
+"country": "France (Eutelsat)",
+"design": 12
+},
+"25331": {
+"country": "United States",
+"design": 8
+},
+"26108": {
+"country": "India",
+"design": 14
+},
+"26352": {
+"country": "United States",
+"design": 4,
+"inc": 11.4443,
+"evidence": {
+"type": "Primary",
+"says": "NOAA planned to fire GOES-11 booster on 15 Dec 2011 to move it ~300 km above GEO and decommission it.",
+"link": "https://spacenews.com/?p=61883",
+"flag": "Source is the announced plan; sheet shows a maneuver on 2011-12-16."
+},
+"evidenceLabel": "compliant"
+},
+"26599": {
+"country": "China",
+"design": 13
+},
+"26770": {
+"country": "United States",
+"design": 9
+},
+"27807": {
+"country": "India",
+"design": 14
+},
+"28137": {
+"country": "Brazil",
+"design": 19
+},
+"28417": {
+"country": "India",
+"design": 14
+},
+"17561": {
+"country": "United States",
+"design": 2,
+"inc": 15.1488,
+"evidence": {
+"type": "Primary",
+"says": "ESA lists GOES 7 (1987-022A) among 2012 retirements reorbited too low: about 89-121 km above GEO. (NOAA had announced a move of ~300 km.)",
+"link": "https://www.unoosa.org/pdf/pres/stsc2013/tech-04E.pdf",
+"flag": "Changed 2026-11-23 from Compliant to Non-Compliant. ESA measured orbit matches sheet Final SMA (+104 km); the NOAA ~300 km figure was the plan, not the result."
+},
+"evidenceLabel": "noncompliant"
+},
+"20315": {
+"country": "Luxembourg (Intelsat)",
+"design": 3,
+"inc": 14.2271,
+"evidence": {
+"type": "Secondary",
+"says": "Decommissioned and moved to a graveyard orbit in July 2012.",
+"link": "https://en.wikipedia.org/wiki/Intelsat_602",
+"flag": null
+},
+"evidenceLabel": "compliant"
+},
+"21940": {
+"country": "United Kingdom (Inmarsat)",
+"design": 17,
+"inc": 12.0003,
+"evidence": {
+"type": "Secondary",
+"says": "Inmarsat-2 F4 was switched off on 5 Apr 2012 and rests in a graveyard about 660 km above its former location.",
+"link": "https://satelliteprome.com/news/final-farewell-to-inmarsats-i-2-f4-after-two-decades-in-service/",
+"flag": "Source gives ~660 km; sheet Final SMA is 667 km above GEO."
+},
+"evidenceLabel": "compliant",
+"alias": "INMARSAT 2-F4"
+},
+"23723": {
+"country": "Israel",
+"design": 1
+},
+"23779": {
+"country": "Pakistan",
+"design": 2,
+"inc": 10.5117,
+"evidence": {
+"type": "Primary",
+"says": "ESA lists Palapa C1 (1996-006A, later Anatolia 1 / Paksat 1) among 2012 retirements reorbited too low: 156 x 227 km above GEO.",
+"link": "https://www.unoosa.org/pdf/pres/stsc2013/tech-04E.pdf",
+"flag": "Verified 2026-11-23 (official UNOOSA copy of the ESA list; same figures as the ESA technical note). Matched by COSPAR 1996-006A. Sheet Final SMA (+190 km) matches."
+},
+"evidenceLabel": "noncompliant",
+"alias": "PAKSAT 1 (ANATOLIA 1)"
+},
+"23865": {
+"country": "Luxembourg (Intelsat)",
+"design": 1
+},
+"24209": {
+"country": "France",
+"design": 12
+},
+"25010": {
+"country": "China (Hong Kong - APT Satellite)",
+"design": 13
+},
+"25050": {
+"country": "Indonesia",
+"design": 8,
+"inc": 12.7639,
+"evidence": {
+"type": "Secondary",
+"says": "SpaceNews (Oct 2013): Cakrawarta 1 appears to have been abandoned in the geostationary arc (ESA assessment for IADC).",
+"link": "https://spacenews.com/37861debris-control-report-card-cites-improvement-by-geo-sat-owners/",
+"flag": "Sheet name is INDOSTAR 1 (renamed Cakrawarta 1)."
+},
+"evidenceLabel": "noncompliant",
+"alias": "INDOSTAR 1"
+},
+"25666": {
+"country": "India",
+"design": 14,
+"inc": 11.0288,
+"evidence": {
+"type": "Secondary",
+"says": "Operations ended Apr 2012 (EOL 15 Apr 2012). No source found on disposal.",
+"link": "https://space.oscar.wmo.int/satellites/view/insat_2e",
+"flag": "No disposal evidence either way."
+},
+"evidenceLabel": "unverified",
+"alias": "INSAT 2E (APR-1)"
+},
+"26487": {
+"country": "France (Eutelsat)",
+"design": 12
+},
+"20918": {
+"country": "United Kingdom (Inmarsat)",
+"design": 17,
+"inc": 12.9522,
+"evidence": {
+"type": "Secondary",
+"says": "Inmarsat-2 F1 was retired and safely decommissioned after 22.5 years; no disposal orbit or altitude given.",
+"link": "https://satnews.com/2013/05/01/astrium-a-remarkable-retirement-satellite/",
+"flag": "Sheet Final SMA is 396 km above GEO. Needs a source that states the disposal orbit."
+},
+"evidenceLabel": "unverified",
+"alias": "INMARSAT 2-F1"
+},
+"23313": {
+"country": "Mexico",
+"design": 8
+},
+"23765": {
+"country": "Malaysia",
+"design": 8
+},
+"23915": {
+"country": "Luxembourg (Intelsat)",
+"design": 10
+},
+"24652": {
+"country": "Saudi Arabia (Arabsat)",
+"design": 1,
+"inc": 10.2233,
+"evidence": {
+"type": "Primary",
+"says": "ESA lists Arabsat 2B (1996-063A) among 2013 retirements reorbited too low: 227 x 259 km above GEO.",
+"link": "https://www.unoosa.org/pdf/pres/stsc2014/tech-29E.pdf",
+"flag": "Verified 2026-11-23 (official UNOOSA copy of the ESA list; same figures as the ESA technical note). Sheet Final SMA (+244 km) matches."
+},
+"evidenceLabel": "noncompliant",
+"alias": "ARABSAT 2B"
+},
+"24742": {
+"country": "Luxembourg (Intelsat)",
+"design": 10
+},
+"24808": {
+"country": "Norway",
+"design": 2
+},
+"25311": {
+"country": "Egypt",
+"design": 12
+},
+"25404": {
+"country": "Indonesia",
+"design": 12
+},
+"25460": {
+"country": "Singapore / Taiwan",
+"design": 12
+},
+"25495": {
+"country": "France (Eutelsat)",
+"design": 12
+},
+"26720": {
+"country": "Japan",
+"design": 16
+},
+"26871": {
+"country": "United States",
+"design": 4
+},
+"27813": {
+"country": "China",
+"design": 13,
+"inc": 11.0518,
+"evidence": {
+"type": "Primary",
+"says": "ESA lists Beidou 3 (third BeiDou-1 satellite) among 2012 retirements reorbited too low: 135 x 145 km above GEO.",
+"link": "https://www.unoosa.org/pdf/pres/stsc2013/tech-04E.pdf",
+"flag": "Verified 2026-11-23 (official UNOOSA copy of the ESA list; same figures as the ESA technical note). Sheet Final SMA (+140 km) matches."
+},
+"evidenceLabel": "noncompliant",
+"alias": "BD 1 03"
+},
+"27830": {
+"country": "Japan",
+"design": 16
+},
+"28463": {
+"country": "Russia",
+"design": 15
+},
+"32373": {
+"country": "Russia",
+"design": 5
+},
+"33596": {
+"country": "Russia",
+"design": 15
+},
+"21149": {
+"country": "United Kingdom (Inmarsat)",
+"design": 17,
+"inc": 12.6904,
+"evidence": {
+"type": "Secondary",
+"says": "Inmarsat-2 F2 was decommissioned in Dec 2014 after 23.5 years; no disposal orbit or altitude given.",
+"link": "https://www.satellitetoday.com/technology/2014/12/22/airbus-built-inmarsat-2-f2-satellite-breaks-world-record-for-mission-lifespan",
+"flag": "Sheet Final SMA is 441 km above GEO. Needs a source that states the disposal orbit."
+},
+"evidenceLabel": "unverified",
+"alias": "INMARSAT 2-F2"
+},
+"22653": {
+"country": "Luxembourg (SES)",
+"design": 11,
+"inc": 12.62,
+"evidence": {
+"type": "Secondary",
+"says": "Infobox lists disposal as graveyard orbit; no date or altitude in the text.",
+"link": "https://en.wikipedia.org/wiki/Astra_1C",
+"flag": "Weak: no date or altitude."
+},
+"evidenceLabel": "compliant"
+},
+"23185": {
+"country": "Hong Kong, China",
+"design": 2,
+"inc": 13.1518,
+"evidence": {
+"type": "Primary",
+"says": "ESA lists Apstar 1 (1994-043A) among 2014 retirements reorbited too low: 239 x 267 km above GEO.",
+"link": "https://astronomer.ru/data/0128/ESAclassification_Issue17.pdf",
+"flag": "Added 2026-11-23. Mirror link. Perigee 239 km is just above the flat 235 km line; ESA used a 250 km line in these years and the IADC minimum rises with area-to-mass ratio. Classifier plan_label is Compliant."
+},
+"evidenceLabel": "noncompliant",
+"alias": "APSTAR 1"
+},
+"23305": {
+"country": "Luxembourg (SES)",
+"design": 10
+},
+"23571": {
+"country": "Luxembourg (Intelsat)",
+"design": 10
+},
+"23943": {
+"country": "China",
+"design": 2
+},
+"25516": {
+"country": "United States",
+"design": 8
+},
+"25546": {
+"country": "Russia",
+"design": 15
+},
+"25626": {
+"country": "United States",
+"design": 8
+},
+"25673": {
+"country": "France (Eutelsat)",
+"design": 12
+},
+"25937": {
+"country": "United States",
+"design": 8
+},
+"26724": {
+"country": "United States",
+"design": 10
+},
+"28094": {
+"country": "Russia",
+"design": 15
+},
+"28451": {
+"country": "China",
+"design": 2
+},
+"31577": {
+"country": "France (Eutelsat)",
+"design": 13
+},
+"38101": {
+"country": "Russia",
+"design": 5
+},
+"20410": {
+"country": "United States",
+"design": 2,
+"inc": 11.792
+},
+"20523": {
+"country": "Luxembourg (Intelsat)",
+"design": 3,
+"inc": 13.9078,
+"evidence": {
+"type": "Secondary",
+"says": "Intelsat confirmed in Feb 2015 that it had been retired to a graveyard orbit; no altitude given.",
+"link": "https://en.wikipedia.org/wiki/Intelsat_603",
+"flag": "Conflict: sheet Final SMA is ~224 km above GEO (<235 km)."
+},
+"evidenceLabel": "unverified"
+},
+"22915": {
+"country": "United States",
+"design": 9
+},
+"23686": {
+"country": "Luxembourg (SES)",
+"design": 11,
+"inc": 11.1981,
+"evidence": {
+"type": "Secondary",
+"says": "Retired June 2015 and moved into a graveyard orbit.",
+"link": "https://en.wikipedia.org/wiki/Astra_1E",
+"flag": null
+},
+"evidenceLabel": "compliant"
+},
+"23768": {
+"country": "Bermuda (Asia Broadcast Satellite)",
+"design": 1
+},
+"24880": {
+"country": "Japan",
+"design": 16,
+"inc": 11.7838,
+"evidence": {
+"type": "Secondary",
+"says": "Retired 2015 and moved into a graveyard orbit.",
+"link": "https://space.skyrocket.de/doc_sdat/superbird-c.htm",
+"flag": null
+},
+"evidenceLabel": "compliant"
+},
+"25237": {
+"country": "France (Eutelsat)",
+"design": 12,
+"inc": 10.7066,
+"evidence": {
+"type": "Secondary",
+"says": "Retired 2015 and moved into a graveyard orbit.",
+"link": "https://en.wikipedia.org/wiki/Eutelsat_16B",
+"flag": null
+},
+"evidenceLabel": "compliant",
+"alias": "EUTE 16B (HB 4)"
+},
+"25492": {
+"country": "Sweden",
+"design": 2
+},
+"26089": {
+"country": "Indonesia",
+"design": 6
+},
+"26098": {
+"country": "Russia",
+"design": 5,
+"inc": 12.8954,
+"evidence": {
+"type": "Secondary",
+"says": "Retired Oct 2015 and moved to a graveyard orbit.",
+"link": "https://en.wikipedia.org/wiki/Ekspress-A2",
+"flag": null
+},
+"evidenceLabel": "compliant",
+"alias": "EXPRESS 2A"
+},
+"27554": {
+"country": "France (Eutelsat)",
+"design": 12
+},
+"28622": {
+"country": "Japan",
+"design": 16
+},
+"34264": {
+"country": "Russia",
+"design": 5
+},
+"37950": {
+"country": "Israel",
+"design": 15
+},
+"10953": {
+"country": "United States",
+"design": 2
+},
+"21805": {
+"country": "United States",
+"design": 2
+},
+"22921": {
+"country": "NATO",
+"design": 2,
+"inc": 12.9081,
+"evidence": {
+"type": "Primary",
+"says": "ESA lists NATO IVB (1993-076A) among 2016 retirements reorbited per IADC: 473 x 526 km above GEO.",
+"link": "https://astronomer.ru/data/0128/ESA_GEO_Classification_Report_issue_19.pdf",
+"flag": "Added 2026-11-23. Mirror link (no official copy found). Sheet Final SMA (+499 km) matches."
+},
+"evidenceLabel": "compliant"
+},
+"23124": {
+"country": "Luxembourg (Intelsat)",
+"design": 10,
+"inc": 10.7054,
+"evidence": {
+"type": "Secondary",
+"says": "Reached end of life Sep 2016 and was retired to a graveyard orbit.",
+"link": "https://en.wikipedia.org/wiki/Intelsat_702",
+"flag": null
+},
+"evidenceLabel": "compliant"
+},
+"23227": {
+"country": "Australia",
+"design": 8
+},
+"23864": {
+"country": "Indonesia",
+"design": 8,
+"inc": 11.3525,
+"evidence": {
+"type": "Secondary",
+"says": "Retired 2016 and moved into a graveyard orbit.",
+"link": "https://space.skyrocket.de/doc_sdat/palapa-c.htm",
+"flag": null
+},
+"evidenceLabel": "compliant"
+},
+"24819": {
+"country": "United Kingdom (Inmarsat)",
+"design": 17
+},
+"25473": {
+"country": "Luxembourg (Intelsat)",
+"design": 10,
+"inc": 10.0584,
+"evidence": {
+"type": "Secondary",
+"says": "Retired 2016 and moved into a graveyard orbit.",
+"link": "https://en.wikipedia.org/wiki/Intelsat_7",
+"flag": null
+},
+"evidenceLabel": "compliant",
+"alias": "INTELSAT 7 (PAS 7)"
+},
+"25522": {
+"country": "Luxembourg (Intelsat)",
+"design": 10,
+"inc": 8.7146,
+"evidence": {
+"type": "Secondary",
+"says": "Deactivated 26 Dec 2016; moved to a graveyard orbit.",
+"link": "https://en.wikipedia.org/wiki/Intelsat_8",
+"flag": null
+},
+"evidenceLabel": "compliant",
+"alias": "INTELSAT 8 (PAS 8)"
+},
+"25558": {
+"country": "France (Eutelsat)",
+"design": 8
+},
+"25922": {
+"country": "United States",
+"design": 8,
+"inc": 9.8798,
+"evidence": {
+"type": "Secondary",
+"says": "Infobox lists disposal as graveyard orbit; no date or altitude in the text.",
+"link": "https://en.wikipedia.org/wiki/Galaxy_27",
+"flag": "Weak: no date or altitude."
+},
+"evidenceLabel": "compliant",
+"alias": "GALAXY 27 (TELSTAR 7)"
+},
+"26666": {
+"country": "Turkey",
+"design": 12
+},
+"26761": {
+"country": "United States",
+"design": 10
+},
+"27499": {
+"country": "France (Eutelsat)",
+"design": 12,
+"inc": 8.1538,
+"evidence": {
+"type": "Secondary",
+"says": "Retired 2016 and moved into a graveyard orbit.",
+"link": "https://en.wikipedia.org/wiki/Eutelsat_8_West_C",
+"flag": null
+},
+"evidenceLabel": "compliant",
+"alias": "EUTE 8 WEST C (HB 6)"
+},
+"27714": {
+"country": "India",
+"design": 14
+},
+"28629": {
+"country": "Russia",
+"design": 15
+},
+"37344": {
+"country": "Russia",
+"design": 15
+},
+"22871": {
+"country": "Luxembourg (Intelsat)",
+"design": 10,
+"inc": 10.4756,
+"evidence": {
+"type": "Primary",
+"says": "NASA: Intelsat 701 ended operations in 2017 and moved to a disposal orbit 264-279 km above GEO, consistent with UN guidelines.",
+"link": "https://www.unoosa.org/documents/pdf/copuos/stsc/2018/tech-14E.pdf",
+"flag": "Added 2026-11-23. Sheet Final SMA (+269 km) matches."
+},
+"evidenceLabel": "compliant"
+},
+"23696": {
+"country": "United States",
+"design": 9
+},
+"23967": {
+"country": "United States",
+"design": 9
+},
+"24665": {
+"country": "France (Eutelsat)",
+"design": 12
+},
+"24901": {
+"country": "Bermuda (Asia Broadcast Satellite)",
+"design": 1
+},
+"25004": {
+"country": "United States",
+"design": 8
+},
+"25067": {
+"country": "Japan",
+"design": 16
+},
+"25515": {
+"country": "United States",
+"design": 12
+},
+"25880": {
+"country": "Indonesia",
+"design": 8,
+"inc": 7.2626,
+"evidence": {
+"type": "Primary",
+"says": "Energetic event and loss of contact 25 Aug 2017; operator said it could not be salvaged; retired without reaching a graveyard orbit.",
+"link": "https://sma.nasa.gov/news/articles/newsitem/2018/02/09/two-anomalous-events-in-geo",
+"flag": "Classifier control-loss date 2018-04-23 vs source 2017-08-25."
+},
+"evidenceLabel": "noncompliant"
+},
+"26071": {
+"country": "Spain (Hispasat)",
+"design": 18,
+"inc": 7.9755,
+"evidence": {
+"type": "Primary",
+"says": "Moved from ~36,000 km to 36,300 km and placed in the graveyard orbit per ITU and IADC recommendations.",
+"link": "https://www.thalesgroup.com/en/node/2716442",
+"flag": null
+},
+"evidenceLabel": "compliant",
+"alias": "HISPASAT 1C"
+},
+"26863": {
+"country": "Europe (ESA)",
+"design": 12
+},
+"27501": {
+"country": "United States",
+"design": 8
+},
+"27516": {
+"country": "Japan",
+"design": 16
+},
+"27820": {
+"country": "United States",
+"design": 8,
+"inc": 7.4986,
+"evidence": {
+"type": "Primary",
+"says": "After the 17 Jun 2017 anomaly SES regained control and transferred AMC-9 to a graveyard orbit.",
+"link": "https://sma.nasa.gov/news/articles/newsitem/2018/02/09/two-anomalous-events-in-geo",
+"flag": "Sheet plan_label is Ambiguous; Final SMA is ~352 km above GEO, consistent with the source."
+},
+"evidenceLabel": "compliant",
+"alias": "AMC-9 (GE-12)"
+},
+"28082": {
+"country": "China",
+"design": 13
+},
+"28132": {
+"country": "Israel",
+"design": 1
+},
+"28393": {
+"country": "Spain (Hispasat)",
+"design": 18
+},
+"29398": {
+"country": "China",
+"design": 13
+},
+"29656": {
+"country": "Japan",
+"design": 16
+},
+"5851": {
+"country": "United States",
+"design": 2,
+"inc": 6.0936,
+"alias": "OPS 1570"
+},
+"23536": {
+"country": "Brazil",
+"design": 2
+},
+"23754": {
+"country": "United States",
+"design": 8
+},
+"24653": {
+"country": "Malaysia",
+"design": 8
+},
+"25152": {
+"country": "Brazil",
+"design": 2
+},
+"25239": {
+"country": "Luxembourg (SES)",
+"design": 10
+},
+"25354": {
+"country": "China",
+"design": 13
+},
+"26243": {
+"country": "France (Eutelsat)",
+"design": 15
+},
+"26402": {
+"country": "United States",
+"design": 8
+},
+"26470": {
+"country": "Egypt",
+"design": 12
+},
+"27508": {
+"country": "France (Eutelsat)",
+"design": 12
+},
+"27525": {
+"country": "India",
+"design": 14
+},
+"27948": {
+"country": "France (Eutelsat)",
+"design": 2
+},
+"43087": {
+"country": "Angola",
+"design": 15
+},
+"17181": {
+"country": "United States",
+"design": 9,
+"inc": 14.7491,
+"alias": "FLTSATCOM 7 (USA 20)"
+},
+"25785": {
+"country": "Luxembourg (SES)",
+"design": 11
+},
+"26559": {
+"country": "Japan",
+"design": 16
+},
+"26985": {
+"country": "United States",
+"design": 8
+},
+"27852": {
+"country": "United States",
+"design": 8
+},
+"28134": {
+"country": "Russia",
+"design": 15
+},
+"28154": {
+"country": "United States",
+"design": 8
+},
+"28364": {
+"country": "Canada",
+"design": 19
+},
+"28911": {
+"country": "India",
+"design": 14
+},
+"29640": {
+"country": "China",
+"design": 2
+},
+"32500": {
+"country": "Japan",
+"design": 16
+},
+"41308": {
+"country": "Luxembourg (Intelsat)",
+"design": 10,
+"inc": 6.0746,
+"evidence": {
+"type": "Primary",
+"says": "Propellant leak 7 Apr 2019; declared a total loss 18 Apr 2019; no disposal.",
+"link": "https://investors.intelsat.com/news-releases/news-release-details/intelsat-reports-intelsat-29e-satellite-failure",
+"flag": "Classifier control-loss date 2019-11-02 vs source 2019-04."
+},
+"evidenceLabel": "noncompliant",
+"alias": "INTELSAT 29E"
+},
+"5587": {
+"country": "United States",
+"design": 2
+},
+"23842": {
+"country": "Luxembourg (SES)",
+"design": 11
+},
+"23846": {
+"country": "Canada",
+"design": 8
+},
+"25371": {
+"country": "Luxembourg (Intelsat)",
+"design": 10
+},
+"25949": {
+"country": "Canada",
+"design": 19
+},
+"26495": {
+"country": "United States",
+"design": 8
+},
+"26927": {
+"country": "France (Eutelsat)",
+"design": 12
+},
+"27403": {
+"country": "Luxembourg (Intelsat)",
+"design": 10
+},
+"27441": {
+"country": "Russia",
+"design": 5,
+"inc": 11.3708,
+"evidence": {
+"type": "Secondary",
+"says": "Retired Jan 2020 and moved to a graveyard orbit.",
+"link": "https://en.wikipedia.org/wiki/Ekspress-A4",
+"flag": null
+},
+"evidenceLabel": "compliant",
+"alias": "EXPRESS 4A"
+},
+"27461": {
+"country": "Japan",
+"design": 16
+},
+"27683": {
+"country": "Luxembourg (Intelsat)",
+"design": 10,
+"inc": 5.3077,
+"evidence": {
+"type": "Secondary",
+"says": "Infobox lists disposal as graveyard orbit; deactivated 2 Apr 2020.",
+"link": "https://en.wikipedia.org/wiki/Intelsat_907",
+"flag": "Weak: no altitude."
+},
+"evidenceLabel": "compliant"
+},
+"28638": {
+"country": "China (Hong Kong - APT Satellite)",
+"design": 13
+},
+"28937": {
+"country": "Japan",
+"design": 16
+},
+"29163": {
+"country": "Thailand",
+"design": 12,
+"inc": 5.5831,
+"evidence": {
+"type": "Secondary",
+"says": "Retired; regime listed as graveyard orbit.",
+"link": "https://en.wikipedia.org/wiki/Thaicom_5",
+"flag": "Weak: no date or altitude."
+},
+"evidenceLabel": "compliant"
+},
+"32050": {
+"country": "India",
+"design": 14
+},
+"37806": {
+"country": "Russia",
+"design": 5
+},
+"23331": {
+"country": "Luxembourg (SES)",
+"design": 11
+},
+"24732": {
+"country": "Luxembourg (Intelsat)",
+"design": 10
+},
+"24737": {
+"country": "United States",
+"design": 2
+},
+"24957": {
+"country": "Luxembourg (SES)",
+"design": 10
+},
+"25630": {
+"country": "Japan",
+"design": 16
+},
+"25657": {
+"country": "Hong Kong, China",
+"design": 13
+},
+"25740": {
+"country": "Canada",
+"design": 19
+},
+"26369": {
+"country": "France (Eutelsat)",
+"design": 12
+},
+"26494": {
+"country": "Luxembourg (SES)",
+"design": 11
+},
+"26590": {
+"country": "Luxembourg (Intelsat)",
+"design": 10
+},
+"26694": {
+"country": "Italy",
+"design": 12
+},
+"27399": {
+"country": "Japan",
+"design": 16
+},
+"28472": {
+"country": "United States",
+"design": 8
+},
+"29648": {
+"country": "Malaysia",
+"design": 8
+},
+"35812": {
+"country": "Indonesia",
+"design": 12
+},
+"37377": {
+"country": "United States",
+"design": 9
+},
+"42763": {
+"country": "China",
+"design": 13
+},
+"23628": {
+"country": "United States",
+"design": 9
+},
+"24812": {
+"country": "United States",
+"design": 8
+},
+"25258": {
+"country": "United States",
+"design": 9
+},
+"25894": {
+"country": "Bermuda (Asia Broadcast Satellite)",
+"design": 1
+},
+"26639": {
+"country": "United States",
+"design": 8
+},
+"27378": {
+"country": "United States",
+"design": 8
+},
+"28707": {
+"country": "Russia",
+"design": 15
+},
+"30793": {
+"country": "India",
+"design": 14
+},
+"32293": {
+"country": "Brazil",
+"design": 12
+},
+"32478": {
+"country": "Russia",
+"design": 15
+},
+"32779": {
+"country": "China",
+"design": 13
+},
+"37150": {
+"country": "China",
+"design": 13
+},
+"37804": {
+"country": "China",
+"design": 13
+},
+"23435": {
+"country": "United States",
+"design": 2
+},
+"24315": {
+"country": "United States",
+"design": 8
+},
+"25071": {
+"country": "Luxembourg (SES)",
+"design": 11
+},
+"25954": {
+"country": "United States",
+"design": 8
+},
+"26719": {
+"country": "France (Eutelsat)",
+"design": 12
+},
+"27400": {
+"country": "Luxembourg (SES)",
+"design": 11,
+"inc": 10.1753,
+"evidence": {
+"type": "Secondary",
+"says": "Infobox lists disposal as graveyard orbit; no date or altitude in the text.",
+"link": "https://en.wikipedia.org/wiki/Astra_3A",
+"flag": "Weak: no date or altitude."
+},
+"evidenceLabel": "compliant"
+},
+"27460": {
+"country": "France (Eutelsat)",
+"design": 12
+},
+"27603": {
+"country": "Luxembourg (SES)",
+"design": 10
+},
+"29520": {
+"country": "United States",
+"design": 10
+},
+"29644": {
+"country": "United States",
+"design": 8
+},
+"33460": {
+"country": "France (Eutelsat)",
+"design": 12
+},
+"34710": {
+"country": "France (Eutelsat)",
+"design": 12
+},
+"37234": {
+"country": "China",
+"design": 13
+},
+"37737": {
+"country": "China",
+"design": 13
+},
+"37746": {
+"country": "India",
+"design": 14
+},
+"38730": {
+"country": "China",
+"design": 13
+},
+"41103": {
+"country": "China",
+"design": 13
+},
+"23553": {
+"country": "United States",
+"design": 8
+},
+"24916": {
+"country": "Luxembourg (Intelsat)",
+"design": 10
+},
+"26624": {
+"country": "Canada",
+"design": 19
+},
+"26853": {
+"country": "Luxembourg (SES)",
+"design": 11
+},
+"27414": {
+"country": "Luxembourg (SES)",
+"design": 10
+},
+"28903": {
+"country": "United States",
+"design": 8
+},
+"32018": {
+"country": "United States",
+"design": 8
+},
+"33453": {
+"country": "Canada",
+"design": 19
+},
+"33463": {
+"country": "China",
+"design": 2
+},
+"33750": {
+"country": "France (Eutelsat)",
+"design": 12
+},
+"37237": {
+"country": "United Kingdom",
+"design": 1
+},
+"38049": {
+"country": "China",
+"design": 2
+},
+"23223": {
+"country": "United States",
+"design": 9
+},
+"23855": {
+"country": "United States",
+"design": 9
+},
+"25462": {
+"country": "Luxembourg (SES)",
+"design": 11,
+"inc": 6.6756,
+"evidence": {
+"type": "Secondary",
+"says": "Infobox lists disposal as graveyard orbit; non-operational and drifting west since May 2025.",
+"link": "https://en.wikipedia.org/wiki/Astra_2A",
+"flag": "Weak: no date or altitude."
+},
+"evidenceLabel": "compliant"
+},
+"25639": {
+"country": "United Kingdom",
+"design": 17
+},
+"26038": {
+"country": "United States",
+"design": 8
+},
+"26052": {
+"country": "United States",
+"design": 9
+},
+"26451": {
+"country": "Luxembourg (Intelsat)",
+"design": 10
+},
+"26824": {
+"country": "Luxembourg (Intelsat)",
+"design": 10
+},
+"27566": {
+"country": "United States",
+"design": 7
+},
+"27854": {
+"country": "United States",
+"design": 8
+},
+"28542": {
+"country": "United States / Spain",
+"design": 8
+},
+"28626": {
+"country": "United States",
+"design": 10
+},
+"29155": {
+"country": "United States",
+"design": 4,
+"inc": 4.0944,
+"evidence": {
+"type": "Secondary",
+"says": "Removed from service 31 Oct 2023 (as EWS-G1); blog says it would be placed in a graveyard orbit. Intent only.",
+"link": "https://cimss.ssec.wisc.edu/satellite-blog/archives/55455",
+"flag": "Needs a completion record."
+},
+"evidenceLabel": "unverified",
+"alias": "GOES 13"
+},
+"31800": {
+"country": "China",
+"design": 13
+},
+"32019": {
+"country": "Japan",
+"design": 16
+},
+"32252": {
+"country": "Australia",
+"design": 8
+},
+"32253": {
+"country": "Luxembourg (Intelsat)",
+"design": 10,
+"inc": 3.1264,
+"evidence": {
+"type": "Secondary",
+"says": "Feb 2023: Intelsat announced intent to retire it to a graveyard orbit. No completion record found.",
+"link": "https://en.wikipedia.org/wiki/Intelsat_11",
+"flag": "Needs a completion record."
+},
+"evidenceLabel": "unverified",
+"alias": "INTELSAT 11 (PAS 11)"
+},
+"33275": {
+"country": "United States",
+"design": 8
+},
+"36358": {
+"country": "Russia",
+"design": 5
+},
+"40258": {
+"country": "Russia",
+"design": 15
+}
+}
